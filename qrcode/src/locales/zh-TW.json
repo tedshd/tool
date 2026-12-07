@@ -26,12 +26,18 @@
   "faq_q4": "QR Code 可以設定多大？",
   "faq_a4": "QR Code 尺寸可設定在 64px 到 1024px 之間，Logo 則可設定在 32px 到 512px 之間 — 小到印在名片上，大到做成海報都適用。",
   "faq_q5": "加上 Logo 之後 QR Code 還能正常掃描嗎？",
-  "faq_a5": "大部分情況下可以。本工具使用中等（M）等級的容錯率，即使約 15% 的圖案被遮蓋仍可辨識 — 建議將 Logo 大小控制在 QR Code 面積的四分之一以內，以確保掃描穩定。",
+  "faq_a5": "大部分情況下可以。本工具使用中等（M）等級的容錯率，大約能修復 15% 的損壞資料。建議 Logo 寬度不超過 QR Code 寬度的四分之一（約占面積 6%），並使用正方形 Logo，以確保掃描穩定。",
   "faq_q6": "下載的檔案是什麼格式？",
   "faq_a6": "PNG 圖檔，檔名可以在下載前自行設定。",
   "footer_privacy": "QR Code 完全在你的瀏覽器中產生，輸入的文字不會被上傳。本站顯示由 Google AdSense 提供的廣告，可能會使用 Cookie。",
   "footer_source": "GitHub 原始碼",
   "nav_about": "關於本站",
   "nav_privacy": "隱私權政策",
-  "nav_contact": "聯絡我們"
+  "nav_contact": "聯絡我們",
+  "nav_guides": "教學",
+  "guides_title": "QR Code 教學（英文）",
+  "guide_size": "QR Code 要印多大？列印尺寸與掃描距離",
+  "guide_logo": "如何在 QR Code 加上 Logo 又不影響掃描",
+  "guide_uses": "QR Code 的使用場景：名片、菜單、海報與 Wi-Fi",
+  "guide_static_dynamic": "靜態與動態 QR Code：你需要哪一種？"
 }

@@ -26,12 +26,18 @@
   "faq_q4": "What size can the QR code be?",
   "faq_a4": "The QR code itself can be set anywhere from 64px to 1024px, and the logo from 32px to 512px — small enough for a business card, large enough for a poster.",
   "faq_q5": "Will the QR code still scan if I add a logo?",
-  "faq_a5": "In most cases, yes. This generator uses medium-level (M) error correction, which keeps codes readable even with roughly 15% of the image obscured — keep your logo under about a quarter of the QR code's area for reliable scanning.",
+  "faq_a5": "In most cases, yes. This generator uses medium-level (M) error correction, which can recover roughly 15% of damaged data. Keep your logo to about a quarter of the QR code's width (around 6% of its area) and use a square logo for reliable scanning.",
   "faq_q6": "What file format do I get?",
   "faq_a6": "A PNG image, saved with whatever file name you choose before downloading.",
   "footer_privacy": "QR codes are generated in your browser — the text you enter is never uploaded. This site shows ads served by Google AdSense, which may use cookies.",
   "footer_source": "source on GitHub",
   "nav_about": "About",
   "nav_privacy": "Privacy Policy",
-  "nav_contact": "Contact"
+  "nav_contact": "Contact",
+  "nav_guides": "Guides",
+  "guides_title": "QR code guides",
+  "guide_size": "How big should a QR code be? Print size and scanning distance",
+  "guide_logo": "How to add a logo to a QR code without breaking it",
+  "guide_uses": "Where to use QR codes: business cards, menus, posters, and Wi-Fi",
+  "guide_static_dynamic": "Static vs. dynamic QR codes: which one do you need?"
 }

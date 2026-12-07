@@ -1,0 +1,6 @@
+[
+  { "slug": "qr-code-size-for-print", "key": "guide_size" },
+  { "slug": "qr-code-logo-error-correction", "key": "guide_logo" },
+  { "slug": "where-to-use-qr-codes", "key": "guide_uses" },
+  { "slug": "static-vs-dynamic-qr-codes", "key": "guide_static_dynamic" }
+]

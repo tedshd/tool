@@ -12,6 +12,7 @@ import './grids.min.css';
 import './grids-responsive.min.css';
 
 import QRCode from 'qrcode'
+import guides from './guides.json'
 
 const { Title } = Typography;
 
@@ -233,8 +234,10 @@ function App() {
       let newImage = new Image()
       newImage.src = fileList[0].src
       newImage.onload = () => {
-        let w = iconSize
-        let h = iconSize * (newImage.width / newImage.height)
+        // 保持原始長寬比，最長邊等於 iconSize
+        let scale = iconSize / Math.max(newImage.width, newImage.height)
+        let w = newImage.width * scale
+        let h = newImage.height * scale
         let x = (qrCodeSize / 2) - (w / 2)
         let y = (qrCodeSize / 2) - (h / 2)
         context.drawImage(newImage, x, y, w, h)
@@ -414,10 +417,18 @@ function App() {
           <p>{ t('faq_a6') }</p>
         </div>
       </section>
+      <section className="guides p-16">
+        <Title level={3}>{ t('guides_title') }</Title>
+        <ul>
+          { guides.map((g) => (
+            <li key={g.slug}><a href={`/guides/${g.slug}/`}>{ t(g.key) }</a></li>
+          )) }
+        </ul>
+      </section>
       <footer className="p-16">
         <p>{ t('footer_privacy') }</p>
         <nav className="footer-nav">
-          <a href="/about/">{ t('nav_about') }</a> · <a href="/privacy/">{ t('nav_privacy') }</a> · <a href="/contact/">{ t('nav_contact') }</a>
+          <a href="/guides/">{ t('nav_guides') }</a> · <a href="/about/">{ t('nav_about') }</a> · <a href="/privacy/">{ t('nav_privacy') }</a> · <a href="/contact/">{ t('nav_contact') }</a>
         </nav>
         <p>
           © {new Date().getFullYear()} QRCode Maker · <a href="https://github.com/tedshd/tool" target="_blank" rel="noopener noreferrer">{ t('footer_source') }</a>
