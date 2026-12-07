@@ -8,6 +8,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const htmlPath = path.join(root, 'build', 'index.html');
 const t = require(path.join(root, 'src', 'locales', 'en.json'));
+const guides = require(path.join(root, 'src', 'guides.json'));
 
 const esc = (s) =>
   String(s)
@@ -35,9 +36,15 @@ const markup = [
   `<h3>${esc(t.faq_title)}</h3>`,
   ...faqItems,
   '</section>',
+  '<section class="guides p-16">',
+  `<h3>${esc(t.guides_title)}</h3>`,
+  '<ul>',
+  ...guides.map((g) => `<li><a href="/guides/${g.slug}/">${esc(t[g.key])}</a></li>`),
+  '</ul>',
+  '</section>',
   '<footer class="p-16">',
   `<p>${esc(t.footer_privacy)}</p>`,
-  `<nav class="footer-nav"><a href="/about/">${esc(t.nav_about)}</a> · <a href="/privacy/">${esc(t.nav_privacy)}</a> · <a href="/contact/">${esc(t.nav_contact)}</a></nav>`,
+  `<nav class="footer-nav"><a href="/guides/">${esc(t.nav_guides)}</a> · <a href="/about/">${esc(t.nav_about)}</a> · <a href="/privacy/">${esc(t.nav_privacy)}</a> · <a href="/contact/">${esc(t.nav_contact)}</a></nav>`,
   `<p>© ${year} QRCode Maker · <a href="https://github.com/tedshd/tool" target="_blank" rel="noopener noreferrer">${esc(t.footer_source)}</a></p>`,
   '</footer>',
   '</div>',

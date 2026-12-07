@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Add a Logo to a QR Code Without Breaking It - QRCode Maker</title>
+    <meta name="description" content="How QR code error correction (L, M, Q, H) lets you place a logo in the center, how big the logo can safely be, and design tips that keep branded QR codes scannable." />
+    <link rel="canonical" href="https://qrcode-make.web.app/guides/qr-code-logo-error-correction/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to Add a Logo to a QR Code Without Breaking It",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "author": { "@type": "Organization", "name": "QRCode Maker", "url": "https://qrcode-make.web.app/" },
+        "mainEntityOfPage": "https://qrcode-make.web.app/guides/qr-code-logo-error-correction/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/guides/">Guides</a></span></nav>
+    <main>
+      <article>
+        <h1>How to Add a Logo to a QR Code Without Breaking It</h1>
+        <p class="updated">Published December 8, 2026</p>
+
+        <p class="lead">A logo in the middle of a QR code makes it instantly recognizable as yours, and people are more willing to scan a code that clearly belongs to a brand they know. But every square the logo covers is data the scanner can no longer read. A branded code works only because of a feature built into every QR code: error correction.</p>
+
+        <h2>How error correction works</h2>
+        <p>When a QR code is generated, the data is encoded together with extra recovery information, using the same family of math (Reed–Solomon codes) that lets a scratched CD keep playing. If part of the code is dirty, torn, or covered, the scanner uses that recovery information to rebuild the missing pieces.</p>
+        <p>The QR standard defines four error correction levels. Higher levels can recover more damage, but they need more modules to store the same content, so the code becomes denser.</p>
+        <table>
+          <thead>
+            <tr><th>Level</th><th>Recovers roughly</th><th>Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>L (Low)</td><td>7% of the data</td><td>Clean screens and documents where size matters most</td></tr>
+            <tr><td>M (Medium)</td><td>15% of the data</td><td>General use, including small logos</td></tr>
+            <tr><td>Q (Quartile)</td><td>25% of the data</td><td>Industrial labels and rough handling</td></tr>
+            <tr><td>H (High)</td><td>30% of the data</td><td>Large logos or harsh conditions</td></tr>
+          </tbody>
+        </table>
+        <p>QRCode Maker uses <strong>level M</strong>. It leaves enough room for a modest logo while keeping the grid open and easy to scan, which matters more for everyday use than squeezing in a huge logo.</p>
+
+        <h2>How big can the logo be?</h2>
+        <p>Because a logo is a square in the middle, the area it covers grows with the <em>square</em> of its width. Doubling the logo's width covers four times as many modules. Here's how logo width, as a share of the QR code's width, translates into covered area:</p>
+        <table>
+          <thead>
+            <tr><th>Logo width (share of QR width)</th><th>Area covered</th><th>At level M</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>15%</td><td>about 2%</td><td>Very safe</td></tr>
+            <tr><td>20%</td><td>4%</td><td>Safe</td></tr>
+            <tr><td>25%</td><td>about 6%</td><td>Recommended maximum</td></tr>
+            <tr><td>30%</td><td>9%</td><td>Risky; test carefully</td></tr>
+            <tr><td>40%</td><td>16%</td><td>Exceeds level M; likely to fail</td></tr>
+          </tbody>
+        </table>
+        <p>You might expect to be able to cover the full 15% that level M can recover. In practice, leave a wide safety margin. The printed code will also have smudges, glare, a curved surface, or a shaky hand to deal with, and each of these uses up some of the same recovery budget.</p>
+        <div class="tip"><strong>Rule of thumb:</strong> keep the logo at or below one quarter of the QR code's width. In QRCode Maker, set the logo size to no more than a quarter of the QR code size. For example, a 400 px QR code takes a logo of up to 100 px.</div>
+
+        <h2>Keep the content short</h2>
+        <p>Larger QR versions, needed for longer text, include small "alignment patterns" spread across the grid, and from version 7 upward one of them sits right in the center. Scanners use these markers to correct for perspective and curved surfaces. A centered logo on a long, dense code may cover one of them. Short content keeps the code in the lower versions, where the center is plain data that error correction can recover.</p>
+
+        <h2>Logo design tips</h2>
+        <ul>
+          <li><strong>Use a square logo.</strong> A square icon or monogram fills the center cleanly. Wide wordmarks either become too small to read or cover too much of the code.</li>
+          <li><strong>Simplify.</strong> Use your app icon or a single letter rather than the full logo with a tagline. Fine detail disappears at QR code sizes anyway.</li>
+          <li><strong>Give it a background.</strong> A logo on a solid white or light square, with a little padding, looks deliberate and keeps its edges from blending into the surrounding modules. A transparent PNG lets the modules show through behind it, which can look busy.</li>
+          <li><strong>Don't touch the corners.</strong> The three large squares in the corners (the finder patterns) are how the scanner locates the code. Never cover or restyle them. Centering the logo keeps them safe.</li>
+          <li><strong>Watch your colors.</strong> If you also change the QR code's colors, keep strong contrast: a dark code on a light background. Brand colors that look great on screen can be too pale for a phone camera.</li>
+        </ul>
+
+        <h2>Adding a logo with QRCode Maker</h2>
+        <ol>
+          <li>Enter your text or URL. Keep it short if you can.</li>
+          <li>Under "Add a logo to your QR code," upload a PNG or JPG image. It is placed in the center automatically and never leaves your browser.</li>
+          <li>Set the logo size to about a quarter of the QR code size or smaller.</li>
+          <li>Download the PNG, then scan it with two or three different phones, both from the screen and from a test print.</li>
+        </ol>
+        <p>If a code scans on one phone but not another, reduce the logo size before changing anything else. That fixes the problem far more often than any other adjustment.</p>
+
+        <div class="cta">
+          <p><strong>Try it now:</strong> <a href="/">open QRCode Maker</a>, upload your logo, and see the result instantly. Everything runs in your browser.</p>
+        </div>
+
+        <section class="related">
+          <h3>Related guides</h3>
+          <ul>
+            <li><a href="/guides/qr-code-size-for-print/">How big should a QR code be? Print size and scanning distance</a></li>
+            <li><a href="/guides/static-vs-dynamic-qr-codes/">Static vs. dynamic QR codes: which one do you need?</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+  </body>
+</html>

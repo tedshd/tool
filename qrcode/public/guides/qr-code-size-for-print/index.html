@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Big Should a QR Code Be? Print Size and Scanning Distance - QRCode Maker</title>
+    <meta name="description" content="Choose the right QR code size for print: the 10:1 distance rule, minimum sizes for business cards and posters, quiet zones, and how pixels translate to centimeters." />
+    <link rel="canonical" href="https://qrcode-make.web.app/guides/qr-code-size-for-print/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How Big Should a QR Code Be? Print Size and Scanning Distance",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "author": { "@type": "Organization", "name": "QRCode Maker", "url": "https://qrcode-make.web.app/" },
+        "mainEntityOfPage": "https://qrcode-make.web.app/guides/qr-code-size-for-print/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/guides/">Guides</a></span></nav>
+    <main>
+      <article>
+        <h1>How Big Should a QR Code Be? Print Size and Scanning Distance</h1>
+        <p class="updated">Published December 8, 2026</p>
+
+        <p class="lead">A QR code that scans perfectly on your monitor can fail on a poster across the room, or on a business card printed too small. The right size depends on three things: how far away people will be when they scan, how much data the code holds, and how much empty space surrounds it.</p>
+
+        <h2>The quick answer</h2>
+        <ul>
+          <li><strong>Never print smaller than about 2 × 2 cm (0.8 × 0.8 in).</strong> Below that, many phone cameras struggle to focus close enough.</li>
+          <li><strong>Use the 10:1 rule:</strong> the code should be at least one tenth of the scanning distance. If people scan from 1 meter away, make it at least 10 cm wide.</li>
+          <li><strong>Keep the content short.</strong> A short URL gives you bigger squares at the same print size, which scan faster and from farther away.</li>
+        </ul>
+
+        <h2>Minimum size by scanning distance</h2>
+        <p>The 10:1 ratio is a widely used rule of thumb. It assumes good contrast, reasonable lighting, and a short URL, so treat these as minimums and go larger when you can.</p>
+        <table>
+          <thead>
+            <tr><th>Where it's used</th><th>Typical scanning distance</th><th>Minimum width</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Business card, product label</td><td>15–20 cm</td><td>2 cm (0.8 in)</td></tr>
+            <tr><td>Flyer, table tent, menu</td><td>30–50 cm</td><td>3–5 cm (1.2–2 in)</td></tr>
+            <tr><td>Counter sign, A4 poster at arm's length</td><td>about 1 m</td><td>10 cm (4 in)</td></tr>
+            <tr><td>Wall poster</td><td>about 2 m</td><td>20 cm (8 in)</td></tr>
+            <tr><td>Shop window, banner</td><td>about 5 m</td><td>50 cm (20 in)</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Why the amount of data matters</h2>
+        <p>A QR code is a grid of small black and white squares called <em>modules</em>. The more characters you encode, the more modules the grid needs. QR codes come in 40 sizes, called versions: version 1 is a 21 × 21 grid, and each version adds four modules per side, up to 177 × 177 for version 40.</p>
+        <p>With the medium (M) error correction this generator uses, the capacity for ordinary text and URLs looks like this:</p>
+        <table>
+          <thead>
+            <tr><th>Version</th><th>Grid</th><th>Maximum characters (M level)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>21 × 21</td><td>14</td></tr>
+            <tr><td>2</td><td>25 × 25</td><td>26</td></tr>
+            <tr><td>3</td><td>29 × 29</td><td>42</td></tr>
+            <tr><td>4</td><td>33 × 33</td><td>62</td></tr>
+            <tr><td>5</td><td>37 × 37</td><td>84</td></tr>
+            <tr><td>10</td><td>57 × 57</td><td>213</td></tr>
+          </tbody>
+        </table>
+        <p>Here is why that matters. Printed 3 cm wide, a 40-character URL (version 3) has modules almost 1 mm across. A 200-character URL full of tracking parameters (version 10) squeezes its modules down to about half a millimeter, at the same print size. Smaller modules need a steadier hand, better light, and a closer phone.</p>
+        <div class="tip"><strong>Tip:</strong> Before generating a code, remove unnecessary parameters from the link, or point it to a short page on your own site. If you need a long URL, increase the printed size to compensate.</div>
+
+        <h2>Leave a quiet zone</h2>
+        <p>Scanners find a QR code by its three large corner squares and by the empty border around it, which is called the quiet zone. The QR code standard recommends a quiet zone four modules wide. Text, photos, or a busy background pushed right up to the edge of the code are one of the most common reasons a printed code won't scan.</p>
+        <p>QRCode Maker adds a slim one-module border so the downloaded image doesn't waste space. When you place the image into a design, leave at least three more modules' worth of plain background around it. A simple way to do this: keep a margin of about 10% of the code's width on every side.</p>
+
+        <h2>From pixels to centimeters</h2>
+        <p>Print size depends on the image's pixel width and the print resolution, measured in dots per inch (dpi): <code>inches = pixels ÷ dpi</code>, and one inch is 2.54 cm. Here's what the generator's sizes give you:</p>
+        <table>
+          <thead>
+            <tr><th>Image width</th><th>At 300 dpi (high quality)</th><th>At 150 dpi (large format)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>256 px</td><td>2.2 cm (0.85 in)</td><td>4.3 cm (1.7 in)</td></tr>
+            <tr><td>512 px</td><td>4.3 cm (1.7 in)</td><td>8.7 cm (3.4 in)</td></tr>
+            <tr><td>1024 px</td><td>8.7 cm (3.4 in)</td><td>17.3 cm (6.8 in)</td></tr>
+          </tbody>
+        </table>
+        <p>QR codes are made of flat squares with no fine detail, so they tolerate lower resolutions far better than photos do. For a large poster you can usually place a 1024 px image at a lower dpi without any loss in scanning. If you enlarge the image in a design tool, choose a "nearest neighbor" or "no smoothing" option so the edges of the squares stay sharp instead of blurry.</p>
+
+        <h2>Contrast matters as much as size</h2>
+        <p>A bigger code won't save one with poor contrast. Use a dark code on a light background: black on white is the most reliable choice. Some phone readers can't decode inverted codes (light squares on a dark background) or pale colors such as yellow on white. If you customize colors, keep the code clearly darker than the background, and avoid glossy finishes that reflect light straight into the camera.</p>
+
+        <h2>Test before you print a thousand copies</h2>
+        <ol>
+          <li>Print a single copy at the final size on the actual paper or material.</li>
+          <li>Scan it with at least two different phones, ideally one iPhone and one Android device.</li>
+          <li>Scan from the distance and angle people will really use, under the real lighting: a dim restaurant, a sunny window, and so on.</li>
+          <li>Confirm the link opens the correct page, and that the page works well on a phone.</li>
+        </ol>
+
+        <div class="cta">
+          <p><strong>Ready to make one?</strong> <a href="/">Open QRCode Maker</a>, set the size up to 1024 px, and download a PNG ready for print.</p>
+        </div>
+
+        <section class="related">
+          <h3>Related guides</h3>
+          <ul>
+            <li><a href="/guides/qr-code-logo-error-correction/">How to add a logo to a QR code without breaking it</a></li>
+            <li><a href="/guides/where-to-use-qr-codes/">Where to use QR codes: business cards, menus, posters, and Wi-Fi</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+  </body>
+</html>

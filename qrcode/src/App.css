@@ -70,3 +70,17 @@ footer a {
 .footer-nav {
   margin-bottom: 1em;
 }
+
+.guides {
+  max-width: 640px;
+  margin: 32px auto 0;
+}
+
+.guides ul {
+  padding-left: 20px;
+  line-height: 1.9;
+}
+
+.guides a {
+  color: #b388ff;
+}

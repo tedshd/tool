@@ -30,3 +30,19 @@ footer {
   color: rgba(255, 255, 255, 0.45);
 }
 footer a { color: rgba(255, 255, 255, 0.65); }
+h3 { color: #fff; font-size: 17px; margin-top: 1.6em; }
+.breadcrumb { color: rgba(255, 255, 255, 0.55); font-size: 14px; }
+.lead { font-size: 17px; color: rgba(255, 255, 255, 0.9); }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 15px; }
+th, td { border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: rgba(255, 255, 255, 0.06); color: #fff; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: rgba(255, 255, 255, 0.08); border-radius: 4px; }
+code { padding: 1px 5px; }
+pre { padding: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+.tip { border-left: 3px solid #722ed1; background: rgba(114, 46, 209, 0.12); padding: 10px 14px; margin: 1.2em 0; }
+.cta { margin: 2em 0; padding: 16px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; }
+.guide-list { list-style: none; padding: 0; }
+.guide-list li { margin-bottom: 1.4em; }
+.guide-list a { font-size: 18px; font-weight: 600; }
+.guide-list p { margin: 4px 0 0; color: rgba(255, 255, 255, 0.7); }
+.related { margin-top: 2.5em; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 1em; }
