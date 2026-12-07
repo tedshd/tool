@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About - QRCode Maker</title>
+    <meta name="description" content="About QRCode Maker: a free, open-source QR code generator that runs entirely in your browser, with custom colors, sizes, and logos." />
+    <link rel="canonical" href="https://qrcode-make.web.app/about/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">← Back to QRCode Maker</a></nav>
+    <main>
+      <h1>About QRCode Maker</h1>
+
+      <p>QRCode Maker is a free online tool for turning any text or URL into a QR code. You can change the colors, set the size, add your own logo in the center, and download the result as a PNG image — no sign-up, no watermark, and no limit on how many codes you create.</p>
+
+      <h2>Why this tool exists</h2>
+      <p>Many QR code generators ask you to create an account, add watermarks, or quietly route your link through their own redirect service so the code stops working when a subscription ends. QRCode Maker takes a simpler approach: the QR code encodes exactly what you type, so it keeps working for as long as your link does, and it never depends on this site staying online.</p>
+
+      <h2>How it works</h2>
+      <p>Everything happens in your browser. The QR code is drawn with JavaScript on your own device using the open-source <a href="https://github.com/soldair/node-qrcode" target="_blank" rel="noopener noreferrer">node-qrcode</a> library, and any logo you upload is combined with the code locally. Your text and images are never uploaded to a server. Codes use medium (M) error correction, which keeps them scannable even when a small logo covers part of the pattern.</p>
+
+      <h2>What you can use it for</h2>
+      <ul>
+        <li>Linking printed material — posters, flyers, menus, packaging — to a website or form</li>
+        <li>Adding a scannable link to business cards and name badges</li>
+        <li>Sharing Wi-Fi details, contact information, or plain text notes</li>
+        <li>Creating branded QR codes that match your colors and logo</li>
+      </ul>
+
+      <h2>Open source</h2>
+      <p>The site is built with React and is open source. You can read the code, report issues, or suggest improvements on <a href="https://github.com/tedshd/tool" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+
+      <h2>How the site is funded</h2>
+      <p>QRCode Maker is free to use and is supported by ads served by Google AdSense. See the <a href="/privacy/">Privacy Policy</a> for how ads and cookies work on this site.</p>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+  </body>
+</html>

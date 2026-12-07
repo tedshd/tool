@@ -29,6 +29,9 @@
   "faq_a5": "In most cases, yes. This generator uses medium-level (M) error correction, which keeps codes readable even with roughly 15% of the image obscured — keep your logo under about a quarter of the QR code's area for reliable scanning.",
   "faq_q6": "What file format do I get?",
   "faq_a6": "A PNG image, saved with whatever file name you choose before downloading.",
-  "footer_privacy": "Everything runs client-side in your browser — no accounts, no tracking of what you generate.",
-  "footer_source": "source on GitHub"
+  "footer_privacy": "QR codes are generated in your browser — the text you enter is never uploaded. This site shows ads served by Google AdSense, which may use cookies.",
+  "footer_source": "source on GitHub",
+  "nav_about": "About",
+  "nav_privacy": "Privacy Policy",
+  "nav_contact": "Contact"
 }
