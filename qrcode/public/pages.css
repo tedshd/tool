@@ -46,3 +46,6 @@ pre { padding: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-
 .guide-list a { font-size: 18px; font-weight: 600; }
 .guide-list p { margin: 4px 0 0; color: rgba(255, 255, 255, 0.7); }
 .related { margin-top: 2.5em; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 1em; }
+figure { margin: 1.6em 0; overflow-x: auto; }
+figure img { display: block; width: 100%; min-width: 560px; height: auto; border-radius: 8px; }
+figcaption { margin-top: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.6); }
