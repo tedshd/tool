@@ -55,6 +55,10 @@
 
         <h2>Why the amount of data matters</h2>
         <p>A QR code is a grid of small black and white squares called <em>modules</em>. The more characters you encode, the more modules the grid needs. QR codes come in 40 sizes, called versions: version 1 is a 21 × 21 grid, and each version adds four modules per side, up to 177 × 177 for version 40.</p>
+        <figure>
+          <img src="/guides/img/qr-code-anatomy.svg" width="796" height="516" alt="A version 2 QR code with its three corner finder patterns outlined in red, the timing patterns in green, the alignment pattern in blue, and the quiet zone border in yellow" loading="lazy" />
+          <figcaption>The parts of a QR code. The finder, timing, and alignment patterns help the scanner locate and read the grid; everything else is data and error correction. This is a real code you can scan.</figcaption>
+        </figure>
         <p>With the medium (M) error correction this generator uses, the capacity for ordinary text and URLs looks like this:</p>
         <table>
           <thead>
@@ -70,6 +74,10 @@
           </tbody>
         </table>
         <p>Here is why that matters. Printed 3 cm wide, a 40-character URL (version 3) has modules almost 1 mm across. A 200-character URL full of tracking parameters (version 10) squeezes its modules down to about half a millimeter, at the same print size. Smaller modules need a steadier hand, better light, and a closer phone.</p>
+        <figure>
+          <img src="/guides/img/qr-code-density.svg" width="730" height="406" alt="Two QR codes printed at the same size: a 24-character URL produces a 25 by 25 grid with large squares, while a 204-character URL produces a 57 by 57 grid with much smaller squares" loading="lazy" />
+          <figcaption>Same printed size, very different density. The long URL needs version 10 and its modules are less than half as wide, so it must be printed larger to scan as easily.</figcaption>
+        </figure>
         <div class="tip"><strong>Tip:</strong> Before generating a code, remove unnecessary parameters from the link, or point it to a short page on your own site. If you need a long URL, increase the printed size to compensate.</div>
 
         <h2>Leave a quiet zone</h2>
