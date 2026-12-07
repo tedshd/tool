@@ -29,6 +29,9 @@
   "faq_a5": "大部分情況下可以。本工具使用中等（M）等級的容錯率，即使約 15% 的圖案被遮蓋仍可辨識 — 建議將 Logo 大小控制在 QR Code 面積的四分之一以內，以確保掃描穩定。",
   "faq_q6": "下載的檔案是什麼格式？",
   "faq_a6": "PNG 圖檔，檔名可以在下載前自行設定。",
-  "footer_privacy": "所有運算都在你的瀏覽器端完成 — 不需要帳號，也不會追蹤你產生的內容。",
-  "footer_source": "GitHub 原始碼"
+  "footer_privacy": "QR Code 完全在你的瀏覽器中產生，輸入的文字不會被上傳。本站顯示由 Google AdSense 提供的廣告，可能會使用 Cookie。",
+  "footer_source": "GitHub 原始碼",
+  "nav_about": "關於本站",
+  "nav_privacy": "隱私權政策",
+  "nav_contact": "聯絡我們"
 }

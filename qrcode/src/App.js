@@ -416,6 +416,9 @@ function App() {
       </section>
       <footer className="p-16">
         <p>{ t('footer_privacy') }</p>
+        <nav className="footer-nav">
+          <a href="/about/">{ t('nav_about') }</a> · <a href="/privacy/">{ t('nav_privacy') }</a> · <a href="/contact/">{ t('nav_contact') }</a>
+        </nav>
         <p>
           © {new Date().getFullYear()} QRCode Maker · <a href="https://github.com/tedshd/tool" target="_blank" rel="noopener noreferrer">{ t('footer_source') }</a>
         </p>
