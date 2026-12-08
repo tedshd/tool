@@ -1,0 +1,21 @@
+# QRCode Maker
+
+> Free, open-source online QR code generator. Turn any text or URL into a QR code, add your own logo, customize colors and size, and download it instantly. Everything runs in your browser; nothing is uploaded to a server.
+
+## Tool
+
+- [QRCode Maker](https://qrcode-make.web.app/): The QR code generator (text or URL input, logo upload, color and size options, PNG download)
+
+## Guides
+
+- [QR Code Guides](https://qrcode-make.web.app/guides/): Index of practical guides to making QR codes that scan
+- [How Big Should a QR Code Be?](https://qrcode-make.web.app/guides/qr-code-size-for-print/): The 10:1 distance rule, minimum sizes for business cards and posters, quiet zones, and converting pixels to centimeters
+- [How to Add a Logo to a QR Code Without Breaking It](https://qrcode-make.web.app/guides/qr-code-logo-error-correction/): How error correction levels (L, M, Q, H) allow a center logo, safe logo sizes, and design tips for scannable branded codes
+- [Where to Use QR Codes](https://qrcode-make.web.app/guides/where-to-use-qr-codes/): Advice for business cards, menus, posters, and packaging, plus ready-to-copy formats for Wi-Fi, phone, email, and contact codes
+- [Static vs. Dynamic QR Codes](https://qrcode-make.web.app/guides/static-vs-dynamic-qr-codes/): The difference between the two, the risk of subscription-based codes, and how to get editable links and scan stats without vendor lock-in
+
+## Optional
+
+- [About](https://qrcode-make.web.app/about/): About the project
+- [Privacy Policy](https://qrcode-make.web.app/privacy/)
+- [Contact](https://qrcode-make.web.app/contact/)
