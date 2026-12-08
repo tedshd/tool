@@ -18,11 +18,25 @@ const esc = (s) =>
     .replace(/"/g, '&quot;');
 
 const faqItems = [];
+const faqEntities = [];
 for (let i = 1; t[`faq_q${i}`]; i++) {
   faqItems.push(
     `<div class="faq-item"><h4>${esc(t[`faq_q${i}`])}</h4><p>${esc(t[`faq_a${i}`])}</p></div>`
   );
+  faqEntities.push({
+    '@type': 'Question',
+    name: t[`faq_q${i}`],
+    acceptedAnswer: { '@type': 'Answer', text: t[`faq_a${i}`] },
+  });
 }
+
+// FAQPage 結構化資料，與頁面上顯示的 FAQ 同一來源。
+// 把 < 轉成 \u003c，避免內容出現 </script> 時提前結束 script 標籤。
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntities,
+}).replace(/</g, '\\u003c');
 
 const year = new Date().getFullYear();
 const markup = [
@@ -56,5 +70,12 @@ if (!html.includes(placeholder)) {
   console.error('prerender: <div id="root"></div> not found in build/index.html');
   process.exit(1);
 }
-fs.writeFileSync(htmlPath, html.replace(placeholder, `<div id="root">${markup}</div>`));
-console.log(`prerender: injected static content (${faqItems.length} FAQ items) into build/index.html`);
+if (!html.includes('</head>')) {
+  console.error('prerender: </head> not found in build/index.html');
+  process.exit(1);
+}
+const out = html
+  .replace('</head>', `<script type="application/ld+json">${faqJsonLd}</script></head>`)
+  .replace(placeholder, `<div id="root">${markup}</div>`);
+fs.writeFileSync(htmlPath, out);
+console.log(`prerender: injected static content and FAQPage JSON-LD (${faqItems.length} FAQ items) into build/index.html`);
