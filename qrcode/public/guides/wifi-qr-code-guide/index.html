@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Make a Wi-Fi QR Code (and Keep Your Network Safe) - QRCode Maker</title>
+    <meta name="description" content="Complete guide to Wi-Fi QR codes: WPA/WPA2/WPA3 vs. open networks, special-character escaping rules, iOS and Android compatibility, and guest network security best practices." />
+    <link rel="canonical" href="https://qrcode-make.web.app/guides/wifi-qr-code-guide/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to Make a Wi-Fi QR Code (and Keep Your Network Safe)",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "author": { "@type": "Organization", "name": "QRCode Maker", "url": "https://qrcode-make.web.app/" },
+        "mainEntityOfPage": "https://qrcode-make.web.app/guides/wifi-qr-code-guide/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcode-make.web.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "How to Make a Wi-Fi QR Code", "item": "https://qrcode-make.web.app/guides/wifi-qr-code-guide/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/guides/">Guides</a></span></nav>
+    <main>
+      <article>
+        <h1>How to Make a Wi-Fi QR Code (and Keep Your Network Safe)</h1>
+        <p class="updated">Published December 15, 2026</p>
+
+        <p class="lead">Reading a 16-character Wi-Fi password aloud to every guest gets old fast. A Wi-Fi QR code lets visitors point their iPhone or Android camera at a sign and tap once to join — with no app download and no typing mistakes. Here is how the format works, how to handle tricky passwords, and how to share access without exposing your private devices.</p>
+
+        <h2>How a Wi-Fi QR code works</h2>
+        <p>A Wi-Fi QR code is a static QR code containing a short, standardized text string:</p>
+        <pre>WIFI:T:WPA;S:CafeGuest;P:coffee-2026;;</pre>
+        <p>Everything is stored inside the squares, so it works completely offline and never expires unless you change your router's password. Each tag tells the phone one piece of information:</p>
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Values</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>T</code></td><td><code>WPA</code>, <code>WEP</code>, or <code>nopass</code></td><td>Use <code>WPA</code> for WPA, WPA2, WPA3, and WPA2/WPA3 mixed networks</td></tr>
+            <tr><td><code>S</code></td><td>Network name (SSID)</td><td>Case-sensitive; must match your router exactly</td></tr>
+            <tr><td><code>P</code></td><td>Password</td><td>Omitted when <code>T:nopass</code></td></tr>
+            <tr><td><code>H</code></td><td><code>true</code> (optional)</td><td>Include only if your router hides its SSID broadcast</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Escaping special characters in passwords and network names</h2>
+        <p>Because semicolons (<code>;</code>) and colons (<code>:</code>) separate fields inside the <code>WIFI:</code> string, placing them directly inside a password can cut the password short. Five characters must be escaped with a leading backslash (<code>\</code>): <code>\</code>, <code>;</code>, <code>,</code>, <code>:</code>, and <code>"</code>.</p>
+        <p>For example, a password of <code>Tea;Time:1</code> must be encoded as <code>P:Tea\;Time\:1;</code>. You can inspect how your exact credentials are escaped using the interactive checker below (everything stays in your browser):</p>
+
+        <div data-qr-tool="wifi-checker"></div>
+
+        <h2>iPhone and Android compatibility</h2>
+        <ul>
+          <li><strong>iPhone / iPad (iOS 11+):</strong> Open the built-in Camera app and point at the code. A yellow/pill banner pops up reading <em>Join "NetworkName" Network</em>. Tap it and confirm.</li>
+          <li><strong>Android (Android 10+):</strong> Built-in Camera and Google Lens recognize <code>WIFI:</code> codes directly and prompt to connect.</li>
+          <li><strong>Hidden networks (<code>H:true</code>):</strong> Hidden SSIDs work less reliably across mixed phones and add no real security. If you want seamless guest onboarding, broadcast a visible guest SSID instead.</li>
+          <li><strong>WPA3-only routers:</strong> Still use <code>T:WPA</code> in the QR string; modern iOS and Android negotiate WPA3 automatically when the router advertises it.</li>
+        </ul>
+
+        <h2>Security best practices before you print</h2>
+        <p>Remember a simple rule: <strong>anyone who scans or photographs a Wi-Fi QR code can read the password in plain text</strong> using any generic QR reader. Protect your network with four quick precautions:</p>
+        <ol>
+          <li><strong>Always use a separate Guest Network:</strong> Enable your router's Guest Wi-Fi with client isolation turned on so guests can reach the internet without seeing your printers, NAS, POS terminals, or smart-home devices.</li>
+          <li><strong>Never reuse your admin password:</strong> Keep the guest Wi-Fi password unique and separate from your router login and staff network.</li>
+          <li><strong>Place the sign inside, not facing the street:</strong> Put table tents, framed cards, or welcome binders where real customers sit — not taped to an exterior window where passersby can connect from the sidewalk.</li>
+          <li><strong>Never upload your Wi-Fi password to a cloud generator:</strong> Use a client-side generator like <a href="/">QRCode Maker</a>, where the code is drawn locally in JavaScript and never sent over the internet.</li>
+        </ol>
+
+        <h2>Print size and placement tips</h2>
+        <p>A typical Wi-Fi QR code is 40–60 characters long (Version 3–4), which scans cleanly at <strong>3–5 cm wide</strong> on a bedside card, refrigerator magnet, or café table tent. Print the network name underneath the code (for example, <em>"Scan to join CafeGuest Wi-Fi"</em>) so guests know what they are scanning before they point their camera.</p>
+
+        <div class="cta">
+          <p><strong>Create your Wi-Fi QR code:</strong> <a href="/?mode=wifi">Open the Wi-Fi tab in QRCode Maker</a> to generate a private, print-ready PNG or SVG right in your browser.</p>
+        </div>
+
+        <section class="related">
+          <h3>Related guides</h3>
+          <ul>
+            <li><a href="/guides/why-qr-code-wont-scan/">Why Won't My QR Code Scan? 10 Common Causes and Fixes</a></li>
+            <li><a href="/guides/where-to-use-qr-codes/">Where to Use QR Codes: Business Cards, Menus, Posters, and Wi-Fi</a></li>
+            <li><a href="/guides/qr-code-security-and-phishing/">QR Code Safety: How to Spot Fake Codes</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+    <script src="/tools/qr-tools.js" defer></script>
+  </body>
+</html>

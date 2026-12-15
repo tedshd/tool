@@ -21,6 +21,14 @@
 - [How to Add a Logo to a QR Code Without Breaking It](https://qrcode-make.web.app/guides/qr-code-logo-error-correction/): How error correction levels (L, M, Q, H) allow a center logo, safe logo sizes, and design tips for scannable branded codes
 - [Where to Use QR Codes](https://qrcode-make.web.app/guides/where-to-use-qr-codes/): Advice for business cards, menus, posters, and packaging, plus ready-to-copy formats for Wi-Fi, phone, email, and contact codes
 - [Static vs. Dynamic QR Codes](https://qrcode-make.web.app/guides/static-vs-dynamic-qr-codes/): The difference between the two, the risk of subscription-based codes, and how to get editable links and scan stats without vendor lock-in
+- [Why Won't My QR Code Scan?](https://qrcode-make.web.app/guides/why-qr-code-wont-scan/): 10 common causes of scan failure and step-by-step fixes
+- [How to Make a Wi-Fi QR Code](https://qrcode-make.web.app/guides/wifi-qr-code-guide/): WPA/WPA2/WPA3 vs. open networks, special-character escaping, iOS/Android support, and guest network security
+- [SVG vs. PNG QR Codes](https://qrcode-make.web.app/guides/svg-vs-png-qr-codes/): Vector scaling vs. raster DPI, 100% K black printing, and format recommendations
+- [MECARD vs. vCard QR Codes](https://qrcode-make.web.app/guides/mecard-vs-vcard-qr-codes/): Contact card byte size, grid density comparison, and when a short URL works better
+- [QR Code Color and Contrast Rules](https://qrcode-make.web.app/guides/qr-code-color-and-contrast/): WCAG luminance contrast thresholds, inverted code risks, and print finish guidance
+- [What Is a QR Code Quiet Zone?](https://qrcode-make.web.app/guides/qr-code-quiet-zone/): Why ISO 18004 requires a 4-module empty border and how to place codes on dark or busy layouts
+- [How Much Data Fits in a QR Code?](https://qrcode-make.web.app/guides/qr-code-data-capacity/): Versions 1–40, Numeric/Alphanumeric/Byte/Kanji modes, and practical print limits
+- [QR Code Safety and Anti-Phishing](https://qrcode-make.web.app/guides/qr-code-security-and-phishing/): How sticker overlays and quishing work, safe scanning habits, and trustworthy business signage
 
 ## Optional
 

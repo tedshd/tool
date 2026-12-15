@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR Code Color and Contrast Rules: Designing Branded Codes That Always Scan - QRCode Maker</title>
+    <meta name="description" content="How to style colored QR codes safely: contrast ratio thresholds, why inverted codes fail, tricky brand colors like yellow and red, and print finish tips — with an interactive contrast checker." />
+    <link rel="canonical" href="https://qrcode-make.web.app/guides/qr-code-color-and-contrast/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "QR Code Color and Contrast Rules: Designing Branded Codes That Always Scan",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "author": { "@type": "Organization", "name": "QRCode Maker", "url": "https://qrcode-make.web.app/" },
+        "mainEntityOfPage": "https://qrcode-make.web.app/guides/qr-code-color-and-contrast/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcode-make.web.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "QR Code Color and Contrast Rules", "item": "https://qrcode-make.web.app/guides/qr-code-color-and-contrast/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/guides/">Guides</a></span></nav>
+    <main>
+      <article>
+        <h1>QR Code Color and Contrast Rules: Designing Branded Codes That Always Scan</h1>
+        <p class="updated">Published December 15, 2026</p>
+
+        <p class="lead">QR codes do not have to be plain black and white. Deep brand navy, forest green, espresso brown, or dark plum can look far more intentional on packaging and flyers — as long as you respect how phone cameras actually see light and shadow.</p>
+
+        <h2>How cameras read color</h2>
+        <p>Before decoding a single bit, a scanner converts the camera frame to grayscale and picks a brightness threshold to separate "dark" squares from "light" background. Colors that look distinct to human eyes — such as bright orange next to medium blue — can turn into almost the same shade of gray once luminance is measured.</p>
+        <figure>
+          <img src="/guides/img/qr-code-contrast-examples.svg" width="852" height="304" alt="Four QR code examples showing black on white, navy on white, inverted white on charcoal, and low-contrast yellow on white" loading="lazy" />
+          <figcaption>Contrast ratio is based on relative luminance, not hue difference. Dark brand colors on white work reliably; yellow on white and inverted schemes introduce avoidable scan failures.</figcaption>
+        </figure>
+
+        <h2>The three non-negotiable rules</h2>
+        <ol>
+          <li><strong>Hit at least 4.5:1 contrast (7:1+ for print):</strong> Classic black on white is 21:1. On paper, ambient light and reflections eat into contrast, so aiming for 7:1 or higher gives you comfortable headroom in dim restaurants and sunlit windows.</li>
+          <li><strong>Keep the foreground darker than the background:</strong> The QR standard assumes dark modules on a light background. Inverted codes (white squares on a black poster) work on some newer smartphones, fail on older devices and dedicated scanners, and suffer more from light bleed on glossy stocks.</li>
+          <li><strong>Use solid flat colors, not gradients or photos:</strong> Gradients fade contrast at one corner of the code, and busy background images confuse the camera's edge detection.</li>
+        </ol>
+
+        <h2>Test your brand colors right here</h2>
+        <p>Pick your foreground and background colors below to check their exact WCAG luminance contrast ratio, detect inverted polarity, and preview how they hold up in a dim room or slightly out-of-focus camera shot:</p>
+
+        <div data-qr-tool="contrast-checker"></div>
+
+        <h2>How to place a QR code on a dark poster or dark packaging</h2>
+        <p>If your brand palette is dark — say charcoal, black, or deep purple — don't invert the QR code. Instead, place a standard dark-on-white (or dark-on-cream) QR code inside a clean light badge or rounded card with a full <strong>4-module quiet zone</strong>. It looks deliberate, preserves 100% scanner compatibility, and draws the eye straight to the call to action.</p>
+
+        <h2>Brand colors that trip people up</h2>
+        <table>
+          <thead>
+            <tr><th>Color family</th><th>Why it fails</th><th>Safe brand alternative</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Yellow, gold, lime</td><td>Very high luminance — nearly invisible on white paper</td><td>Use dark charcoal squares on a soft warm-cream or pale-yellow card</td></tr>
+            <tr><td>Bright red or orange</td><td>Dedicated laser/red-LED scanners see red as white; phone cameras struggle in warm indoor light</td><td>Shift to deep burgundy (<code>#5c0b1e</code>) or use dark gray with a red center logo</td></tr>
+            <tr><td>Pastels &amp; light gray</td><td>Ratio often drops below 3:1 after printing</td><td>Deepen the shade until contrast exceeds 7:1</td></tr>
+            <tr><td>Metallic foil &amp; glossy UV</td><td>Reflects overhead lights directly into the lens</td><td>Print matte ink for the QR zone even if surrounding artwork has foil</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cta">
+          <p><strong>Design with a safety net:</strong> <a href="/">QRCode Maker</a> calculates live contrast and warns you automatically if your colors are too pale or inverted.</p>
+        </div>
+
+        <section class="related">
+          <h3>Related guides</h3>
+          <ul>
+            <li><a href="/guides/qr-code-quiet-zone/">What Is a QR Code Quiet Zone?</a></li>
+            <li><a href="/guides/qr-code-logo-error-correction/">How to Add a Logo to a QR Code Without Breaking It</a></li>
+            <li><a href="/guides/why-qr-code-wont-scan/">Why Won't My QR Code Scan? 10 Common Causes and Fixes</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+    <script src="/tools/qr-tools.js" defer></script>
+  </body>
+</html>
