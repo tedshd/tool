@@ -1,10 +1,10 @@
 # QRCode Maker
 
-> Free, open-source online QR code generator. Turn any text or URL into a QR code, add your own logo, customize colors and size, and download it instantly. Everything runs in your browser; nothing is uploaded to a server.
+> Free, open-source online QR code generator by Top9Lab (https://top9lab.tedshd.io/). Create static QR codes for URLs, plain text, Wi-Fi, MECARD contacts, email, phone, and SMS with custom error correction (L/M/Q/H), quiet zone margin, center logos, live scanability diagnostics, and PNG/SVG export. Everything runs locally in your browser; nothing is uploaded to a server.
 
 ## Tool
 
-- [QRCode Maker](https://qrcode-make.web.app/): The QR code generator (text or URL input, logo upload, color and size options, PNG download)
+- [QRCode Maker](https://qrcode-make.web.app/): The QR code generator (URL/Text, Wi-Fi, Contact, Email, Phone, SMS templates; L/M/Q/H error correction; quiet zone margin; center logo with optional background padding; real-time contrast and scanability checks; PNG, SVG, and clipboard export)
 
 ## Guides
 
@@ -16,6 +16,7 @@
 
 ## Optional
 
-- [About](https://qrcode-make.web.app/about/): About the project
+- [About](https://qrcode-make.web.app/about/): About QRCode Maker and Top9Lab
 - [Privacy Policy](https://qrcode-make.web.app/privacy/)
-- [Contact](https://qrcode-make.web.app/contact/)
+- [Terms of Service](https://qrcode-make.web.app/terms/)
+- [Contact](https://qrcode-make.web.app/contact/): Email (top9lab@gmail.com) and GitHub Issues

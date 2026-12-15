@@ -1,441 +1,1175 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import reactCSS from 'reactcss'
-import { SketchPicker } from 'react-color'
-import { UploadOutlined, DownloadOutlined } from '@ant-design/icons';
-import { ConfigProvider, theme, Space, message, Form, Button, Input, Upload, Typography, InputNumber } from 'antd';
-import useInputChange from './hooks/useInputChange'
-import { useTranslation } from 'react-i18next'
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { SketchPicker } from 'react-color';
+import {
+  UploadOutlined,
+  DownloadOutlined,
+  CopyOutlined,
+  SwapOutlined,
+  UndoOutlined,
+  DeleteOutlined,
+  CheckCircleOutlined,
+  WarningOutlined,
+  ExclamationCircleOutlined,
+  InfoCircleOutlined,
+  LinkOutlined,
+  WifiOutlined,
+  ContactsOutlined,
+  MailOutlined,
+  PhoneOutlined,
+  MessageOutlined,
+} from '@ant-design/icons';
+import {
+  ConfigProvider,
+  theme,
+  Space,
+  message,
+  Form,
+  Button,
+  Input,
+  Upload,
+  Typography,
+  InputNumber,
+  Tabs,
+  Segmented,
+  Slider,
+  Select,
+  Switch,
+  Tag,
+} from 'antd';
+import { useTranslation } from 'react-i18next';
+import QRCode from 'qrcode';
 import 'antd/dist/reset.css';
 import './App.css';
-
-import './grids.min.css';
-import './grids-responsive.min.css';
-
-import QRCode from 'qrcode'
-import guides from './guides.json'
+import guides from './guides.json';
+import {
+  SAMPLE_QR_TEXT,
+  EC_LEVELS,
+  buildQrPayload,
+  analyzeScanability,
+  computeLogoRect,
+  buildExportSvg,
+} from './utils/qrHelpers';
 
 const { Title } = Typography;
+const { TextArea } = Input;
+
+const DEFAULT_FG = {
+  hex: '#000000',
+  rgb: { r: 0, g: 0, b: 0, a: 1 },
+};
+
+const DEFAULT_BG = {
+  hex: '#ffffff',
+  rgb: { r: 255, g: 255, b: 255, a: 1 },
+};
+
+function readImageWithDimensions(file) {
+  return new Promise((resolve, reject) => {
+    const allowed = ['image/png', 'image/jpg', 'image/jpeg', 'image/svg+xml', 'image/webp'];
+    if (!file || !allowed.includes(file.type)) {
+      reject(new Error('Unsupported file type'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image'));
+    reader.onload = () => {
+      const src = reader.result;
+      const img = new Image();
+      img.onload = () => {
+        resolve({
+          name: file.name,
+          src,
+          width: img.naturalWidth || img.width || 100,
+          height: img.naturalHeight || img.height || 100,
+        });
+      };
+      img.onerror = () => reject(new Error('Invalid image file'));
+      img.src = src;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
 
 function App() {
-  const [fileList, setFileList] = useState([])
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation();
 
-  const [qrCodeText, setQrCodeText] = useInputChange('')
-  const [debouncedQrCodeText, setDebouncedQrCodeText] = useState('')
-  const [qrCodeTextStatus, setQrCodeTextStatus] = useState('')
-  const [fileName, setFilename] = useInputChange('qrcode')
-
-  const [qrCodeSize, setQrCodeSize] = useState(120)
-  const [iconSize, setIconSize] = useState(32)
-
-  const [colorPickerBgProps, setColorPickerBgProps] = useState({
-    displayColorPicker: false,
-    color: {
-      hex: '#fff',
-      rgb: {
-        r: 255,
-        g: 255,
-        b: 255,
-        a: 1,
-      },
-      hsl: {
-        h: 0,
-        s: 0,
-        l: 1,
-        a: 1,
-      },
-    }
-  })
-
-  const [colorPickerFgProps, setColorPickerFgProps] = useState({
-    displayColorPicker: false,
-    color: {
-      hex: '#000',
-      rgb: {
-        r: 0,
-        g: 0,
-        b: 0,
-        a: 1,
-      },
-      hsl: {
-        h: 0,
-        s: 0,
-        l: .0,
-        a: 1,
-      },
-    }
-  })
-
-  const colorPickBgStyles = reactCSS({
-    'default': {
-      color: {
-        width: '36px',
-        height: '14px',
-        borderRadius: '2px',
-        background: `rgba(${ colorPickerBgProps.color.rgb.r }, ${ colorPickerBgProps.color.rgb.g }, ${ colorPickerBgProps.color.rgb.b }, ${ colorPickerBgProps.color.rgb.a })`,
-      },
-      swatch: {
-        padding: '5px',
-        background: '#141414',
-        borderRadius: '1px',
-        boxShadow: '0 0 0 1px rgba(0,0,0,.1)',
-        display: 'inline-block',
-        cursor: 'pointer',
-      },
-      popover: {
-        position: 'absolute',
-        zIndex: '2',
-      },
-      cover: {
-        position: 'fixed',
-        top: '0px',
-        right: '0px',
-        bottom: '0px',
-        left: '0px',
-      },
-    },
+  // Content mode and structured fields
+  const [mode, setMode] = useState('text');
+  const [fields, setFields] = useState({
+    text: '',
+    wifiSsid: '',
+    wifiPassword: '',
+    wifiEncryption: 'WPA',
+    wifiHidden: false,
+    contactFirstName: '',
+    contactLastName: '',
+    contactPhone: '',
+    contactEmail: '',
+    contactOrg: '',
+    contactUrl: '',
+    emailTo: '',
+    emailSubject: '',
+    emailBody: '',
+    phoneNumber: '',
+    smsNumber: '',
+    smsBody: '',
   });
+  const [inputError, setInputError] = useState('');
 
-  const colorPickFgStyles = reactCSS({
-    'default': {
+  // QR appearance & technical settings
+  const [errorCorrectionLevel, setErrorCorrectionLevel] = useState('M');
+  const [qrSize, setQrSize] = useState(320);
+  const [margin, setMargin] = useState(4);
+  const [fgColor, setFgColor] = useState(DEFAULT_FG);
+  const [bgColor, setBgColor] = useState(DEFAULT_BG);
+  const [openPicker, setOpenPicker] = useState(null); // 'fg' | 'bg' | null
+
+  // Logo settings
+  const [logo, setLogo] = useState(null); // { name, src, width, height }
+  const [logoWidthPct, setLogoWidthPct] = useState(20);
+  const [logoPadding, setLogoPadding] = useState(true);
+
+  // Export settings
+  const [fileName, setFileName] = useState('qrcode');
+
+  // Rendered QR metadata & canvas reference
+  const canvasContainerRef = useRef(null);
+  const [qrMeta, setQrMeta] = useState({ version: null, modules: null, error: null });
+
+  const updateField = (key, value) => {
+    setFields((prev) => ({ ...prev, [key]: value }));
+    if (inputError) setInputError('');
+  };
+
+  // Raw user payload vs effective preview payload
+  const userPayload = useMemo(() => buildQrPayload(mode, fields), [mode, fields]);
+  const isSample = !userPayload;
+  const effectivePayload = userPayload || SAMPLE_QR_TEXT;
+
+  const [debouncedPayload, setDebouncedPayload] = useState(effectivePayload);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedPayload(effectivePayload);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [effectivePayload]);
+
+  useEffect(() => {
+    document.documentElement.lang = i18n.language;
+  }, [i18n.language]);
+
+  // Render QR code to canvas and compute QR version/modules metadata
+  const renderQR = useCallback(() => {
+    const container = canvasContainerRef.current;
+    if (!container) return;
+
+    try {
+      const qrData = QRCode.create(debouncedPayload, { errorCorrectionLevel });
+      setQrMeta({
+        version: qrData.version,
+        modules: qrData.modules.size,
+        error: null,
+      });
+    } catch (err) {
+      setQrMeta({
+        version: null,
+        modules: null,
+        error: err.message || 'Content is too long for a QR code.',
+      });
+      container.innerHTML = '';
+      return;
+    }
+
+    const opts = {
+      errorCorrectionLevel,
+      margin,
+      width: qrSize,
       color: {
-        width: '36px',
-        height: '14px',
-        borderRadius: '2px',
-        background: `rgba(${ colorPickerFgProps.color.rgb.r }, ${ colorPickerFgProps.color.rgb.g }, ${ colorPickerFgProps.color.rgb.b }, ${ colorPickerFgProps.color.rgb.a })`,
+        dark: fgColor.hex,
+        light: bgColor.hex,
       },
-      swatch: {
-        padding: '5px',
-        background: '#141414',
-        borderRadius: '1px',
-        boxShadow: '0 0 0 1px rgba(0,0,0,.1)',
-        display: 'inline-block',
-        cursor: 'pointer',
-      },
-      popover: {
-        position: 'absolute',
-        zIndex: '2',
-      },
-      cover: {
-        position: 'fixed',
-        top: '0px',
-        right: '0px',
-        bottom: '0px',
-        left: '0px',
-      },
-    },
-  });
+    };
 
-  const colorClick = (type) => {
-    if (type === 'bg') {
-      setColorPickerBgProps({
-        displayColorPicker: !colorPickerBgProps.displayColorPicker,
-        color: {...colorPickerBgProps.color}
-      })
-    } else {
-      setColorPickerFgProps({
-        displayColorPicker: !colorPickerFgProps.displayColorPicker,
-        color: {...colorPickerFgProps.color}
-      })
-    }
-  }
+    QRCode.toCanvas(debouncedPayload, opts, (err, canvas) => {
+      if (err) {
+        setQrMeta({ version: null, modules: null, error: err.message });
+        container.innerHTML = '';
+        return;
+      }
 
-  const colorClose = (type) => {
-    if (type === 'bg') {
-      setColorPickerBgProps({
-        displayColorPicker: false,
-        color: {...colorPickerBgProps.color}
-      })
-    } else {
-      setColorPickerFgProps({
-        displayColorPicker: false,
-        color: {...colorPickerFgProps.color}
-      })
-    }
-  }
+      canvas.setAttribute('aria-label', isSample ? 'Sample QR code preview' : 'Generated QR code');
+      container.innerHTML = '';
+      container.appendChild(canvas);
 
-  const ColorChange = (color, type) => {
-    if (type === 'bg') {
-      setColorPickerBgProps({
-        ...colorPickerBgProps,
-        color: color
-      })
-    } else {
-      setColorPickerFgProps({
-        ...colorPickerFgProps,
-        color: color
-      })
-    }
-  }
+      if (logo && logo.src) {
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = () => {
+          const { x, y, w, h } = computeLogoRect({
+            canvasSize: canvas.width,
+            logoWidthPct,
+            imageWidth: img.naturalWidth || logo.width,
+            imageHeight: img.naturalHeight || logo.height,
+          });
+          if (logoPadding) {
+            const pad = Math.max(w, h) * 0.1;
+            ctx.save();
+            ctx.fillStyle = bgColor.hex;
+            drawRoundedRect(ctx, x - pad, y - pad, w + pad * 2, h + pad * 2, pad * 0.6);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.drawImage(img, x, y, w, h);
+        };
+        img.src = logo.src;
+      }
+    });
+  }, [
+    debouncedPayload,
+    errorCorrectionLevel,
+    margin,
+    qrSize,
+    fgColor.hex,
+    bgColor.hex,
+    logo,
+    logoWidthPct,
+    logoPadding,
+    isSample,
+  ]);
 
-  const props = {
-    accept: 'image/*',
+  useEffect(() => {
+    renderQR();
+  }, [renderQR]);
+
+  const diagnostics = useMemo(
+    () =>
+      analyzeScanability({
+        errorCorrectionLevel,
+        margin,
+        fgHex: fgColor.hex,
+        bgHex: bgColor.hex,
+        qrSize,
+        hasLogo: Boolean(logo),
+        logoWidthPct,
+        logoPadding,
+        qrVersion: qrMeta.version,
+      }),
+    [
+      errorCorrectionLevel,
+      margin,
+      fgColor.hex,
+      bgColor.hex,
+      qrSize,
+      logo,
+      logoWidthPct,
+      logoPadding,
+      qrMeta.version,
+    ]
+  );
+
+  const logoUploadProps = {
+    accept: 'image/png,image/jpeg,image/svg+xml,image/webp',
     maxCount: 1,
     showUploadList: false,
     beforeUpload: async (file) => {
-      let dataUrl = await imgReader(file)
-      file.src = dataUrl
-      setFileList([file]);
+      try {
+        const loaded = await readImageWithDimensions(file);
+        setLogo(loaded);
+        if (errorCorrectionLevel === 'L') {
+          setErrorCorrectionLevel('M');
+          message.info(t('logo_auto_ec'));
+        }
+      } catch (e) {
+        message.error(t('logo_invalid_file'));
+      }
       return false;
     },
-    fileList,
-  }
+  };
 
-  useEffect(() => {
-    if (qrCodeText) {
-      setQrCodeTextStatus('')
+  const ensureUserContent = () => {
+    if (!userPayload) {
+      setInputError('error');
+      message.warning(t('empty_content_warning'));
+      return false;
     }
-    const handler = setTimeout(() => {
-      setDebouncedQrCodeText(qrCodeText)
-    }, 300)
-    return () => clearTimeout(handler)
-  }, [qrCodeText])
-
-  useEffect(() => {
-    // Keep the SEO-optimized <title> set in index.html — don't overwrite it
-    // with the on-page H1 copy, which targets readability, not search intent.
-    document.documentElement.lang = i18n.language
-  }, [i18n.language])
-
-  const removeIcon = () => {
-    setFileList([])
-  }
-
-  const generateQR = useCallback((text) => {
-    let container = document.getElementById('container')
-    container.innerHTML = ''
-    if (!text) {
-      return
+    if (qrMeta.error) {
+      message.error(qrMeta.error);
+      return false;
     }
+    return true;
+  };
 
-    let opts = {
-      errorCorrectionLevel: 'M',
-      type: 'image/png',
-      margin: 1,
-      width: qrCodeSize,
-      height: qrCodeSize,
-      color: {
-        dark: colorPickerFgProps.color.hex,
-        light: colorPickerBgProps.color.hex
-      }
+  const downloadPng = () => {
+    if (!ensureUserContent()) return;
+    const canvas = canvasContainerRef.current?.querySelector('canvas');
+    if (!canvas) return;
+    const safeName = (fileName || 'qrcode').trim();
+    const link = document.createElement('a');
+    link.href = canvas.toDataURL('image/png');
+    link.download = `${safeName}.png`;
+    link.click();
+  };
+
+  const downloadSvg = async () => {
+    if (!ensureUserContent()) return;
+    try {
+      const rawSvg = await QRCode.toString(userPayload, {
+        type: 'svg',
+        errorCorrectionLevel,
+        margin,
+        color: {
+          dark: fgColor.hex,
+          light: bgColor.hex,
+        },
+      });
+      const finalSvg = buildExportSvg(rawSvg, {
+        qrSize,
+        bgHex: bgColor.hex,
+        logo,
+        logoWidthPct,
+        logoPadding,
+      });
+      const blob = new Blob([finalSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const safeName = (fileName || 'qrcode').trim();
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${safeName}.svg`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      message.error(t('svg_export_failed'));
     }
+  };
 
-    QRCode.toCanvas(text, opts, function (err, canvas) {
-      if (err) throw err
-      container.appendChild(canvas)
-      if (fileList.length) {
-        addIcon()
-      }
-    })
-
-    function addIcon() {
-      let canvas = document.querySelector('canvas')
-      let context = canvas.getContext('2d')
-      let newImage = new Image()
-      newImage.src = fileList[0].src
-      newImage.onload = () => {
-        // 保持原始長寬比，最長邊等於 iconSize
-        let scale = iconSize / Math.max(newImage.width, newImage.height)
-        let w = newImage.width * scale
-        let h = newImage.height * scale
-        let x = (qrCodeSize / 2) - (w / 2)
-        let y = (qrCodeSize / 2) - (h / 2)
-        context.drawImage(newImage, x, y, w, h)
-      }
+  const copyPng = async () => {
+    if (!ensureUserContent()) return;
+    const canvas = canvasContainerRef.current?.querySelector('canvas');
+    if (!canvas) return;
+    if (!navigator.clipboard || typeof window.ClipboardItem === 'undefined') {
+      message.warning(t('copy_unsupported'));
+      return;
     }
-  }, [fileList, iconSize, qrCodeSize, colorPickerFgProps.color.hex, colorPickerBgProps.color.hex])
-
-  useEffect(() => {
-    generateQR(debouncedQrCodeText)
-  }, [debouncedQrCodeText, generateQR])
-
-  const download = () => {
-    if (!qrCodeText) {
-      message.error('Please input text for QRCode')
-      setQrCodeTextStatus('error')
-      return
+    try {
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]);
+      message.success(t('copy_success'));
+    } catch (err) {
+      message.warning(t('copy_unsupported'));
     }
-    let downloadName = fileName || `qrcode`
-    let canvas = document.querySelector('canvas')
-    let dataUrl = canvas.toDataURL('image/png')
-    const link = document.createElement("a")
-    link.href = dataUrl
-    link.download = `${downloadName}.png`
-    link.click()
-  }
+  };
 
-  function imgReader(file) {
-    const reader = new FileReader()
-    if (file) {
-      if (file.type === 'image/png' ||
-        file.type === 'image/jpg' ||
-        file.type === 'image/jpeg') {
-        reader.readAsDataURL(file)
-      } else {
-        console.error('file type error')
-      }
-    } else {
-      console.error('not file')
-      return
+  const swapColors = () => {
+    const prevFg = fgColor;
+    setFgColor(bgColor);
+    setBgColor(prevFg);
+  };
+
+  const resetColors = () => {
+    setFgColor(DEFAULT_FG);
+    setBgColor(DEFAULT_BG);
+  };
+
+  const calculatedLogoPx = Math.round((qrSize * logoWidthPct) / 100);
+
+  const renderWarningMessage = (w) => {
+    switch (w.code) {
+      case 'inverted_colors':
+        return {
+          text: t('warn_inverted'),
+          action: (
+            <Button size="small" type="link" onClick={swapColors}>
+              {t('fix_swap_colors')}
+            </Button>
+          ),
+        };
+      case 'contrast_very_low':
+      case 'contrast_low':
+        return {
+          text: t('warn_low_contrast', { ratio: w.ratio }),
+          action: (
+            <Button size="small" type="link" onClick={resetColors}>
+              {t('fix_reset_colors')}
+            </Button>
+          ),
+        };
+      case 'logo_exceeds_ec':
+        return {
+          text: t('warn_logo_exceeds_ec', {
+            area: w.areaPct,
+            level: w.ecLevel,
+            recovery: w.recoveryPct,
+          }),
+          action:
+            errorCorrectionLevel !== 'H' ? (
+              <Button size="small" type="link" onClick={() => setErrorCorrectionLevel('H')}>
+                {t('fix_set_ec_h')}
+              </Button>
+            ) : (
+              <Button size="small" type="link" onClick={() => setLogoWidthPct(25)}>
+                {t('fix_shrink_logo')}
+              </Button>
+            ),
+        };
+      case 'logo_large':
+        return {
+          text: t('warn_logo_large', {
+            width: w.widthPct,
+            max: w.maxWidthPct,
+            level: w.ecLevel,
+          }),
+          action:
+            errorCorrectionLevel !== 'H' ? (
+              <Button size="small" type="link" onClick={() => setErrorCorrectionLevel('H')}>
+                {t('fix_set_ec_h')}
+              </Button>
+            ) : null,
+        };
+      case 'small_quiet_zone':
+        return {
+          text: t('warn_small_quiet_zone', { margin: w.margin }),
+          action: (
+            <Button size="small" type="link" onClick={() => setMargin(4)}>
+              {t('fix_set_margin_4')}
+            </Button>
+          ),
+        };
+      case 'dense_with_logo':
+        return {
+          text: t('warn_dense_with_logo', { version: w.version }),
+          action: null,
+        };
+      default:
+        return { text: '', action: null };
     }
+  };
 
-    return new Promise(resolve => {
-      reader.addEventListener('load', () => {
-        resolve(reader.result)
-      }, false)
-    })
-  }
+  const tabItems = [
+    {
+      key: 'text',
+      label: (
+        <span>
+          <LinkOutlined /> {t('tab_text')}
+        </span>
+      ),
+      children: (
+        <Form layout="vertical">
+          <Form.Item
+            label={t('input_title')}
+            validateStatus={mode === 'text' ? inputError : ''}
+            help={mode === 'text' && inputError ? t('empty_content_warning') : null}
+          >
+            <TextArea
+              rows={3}
+              autoSize={{ minRows: 2, maxRows: 5 }}
+              placeholder={t('input_placeholder')}
+              value={fields.text}
+              onChange={(e) => updateField('text', e.target.value)}
+              allowClear
+            />
+          </Form.Item>
+        </Form>
+      ),
+    },
+    {
+      key: 'wifi',
+      label: (
+        <span>
+          <WifiOutlined /> {t('tab_wifi')}
+        </span>
+      ),
+      children: (
+        <Form layout="vertical">
+          <div className="form-grid-2">
+            <Form.Item
+              label={t('wifi_ssid')}
+              validateStatus={mode === 'wifi' ? inputError : ''}
+            >
+              <Input
+                placeholder="CafeGuest"
+                value={fields.wifiSsid}
+                onChange={(e) => updateField('wifiSsid', e.target.value)}
+                allowClear
+              />
+            </Form.Item>
+            <Form.Item label={t('wifi_encryption')}>
+              <Select
+                value={fields.wifiEncryption}
+                onChange={(val) => updateField('wifiEncryption', val)}
+                options={[
+                  { value: 'WPA', label: 'WPA / WPA2 / WPA3' },
+                  { value: 'WEP', label: 'WEP' },
+                  { value: 'nopass', label: t('wifi_nopass') },
+                ]}
+              />
+            </Form.Item>
+          </div>
+          {fields.wifiEncryption !== 'nopass' && (
+            <Form.Item label={t('wifi_password')}>
+              <Input.Password
+                placeholder={t('wifi_password_placeholder')}
+                value={fields.wifiPassword}
+                onChange={(e) => updateField('wifiPassword', e.target.value)}
+              />
+            </Form.Item>
+          )}
+          <div className="inline-toggle">
+            <Switch
+              size="small"
+              checked={fields.wifiHidden}
+              onChange={(checked) => updateField('wifiHidden', checked)}
+            />
+            <span>{t('wifi_hidden')}</span>
+          </div>
+          <p className="field-hint">{t('wifi_hint')}</p>
+        </Form>
+      ),
+    },
+    {
+      key: 'contact',
+      label: (
+        <span>
+          <ContactsOutlined /> {t('tab_contact')}
+        </span>
+      ),
+      children: (
+        <Form layout="vertical">
+          <div className="form-grid-2">
+            <Form.Item
+              label={t('contact_first_name')}
+              validateStatus={mode === 'contact' ? inputError : ''}
+            >
+              <Input
+                placeholder="Jane"
+                value={fields.contactFirstName}
+                onChange={(e) => updateField('contactFirstName', e.target.value)}
+              />
+            </Form.Item>
+            <Form.Item label={t('contact_last_name')}>
+              <Input
+                placeholder="Doe"
+                value={fields.contactLastName}
+                onChange={(e) => updateField('contactLastName', e.target.value)}
+              />
+            </Form.Item>
+            <Form.Item label={t('contact_phone')}>
+              <Input
+                placeholder="+12025550100"
+                value={fields.contactPhone}
+                onChange={(e) => updateField('contactPhone', e.target.value)}
+              />
+            </Form.Item>
+            <Form.Item label={t('contact_email')}>
+              <Input
+                placeholder="jane@example.com"
+                value={fields.contactEmail}
+                onChange={(e) => updateField('contactEmail', e.target.value)}
+              />
+            </Form.Item>
+            <Form.Item label={t('contact_org')}>
+              <Input
+                placeholder="Acme Studio"
+                value={fields.contactOrg}
+                onChange={(e) => updateField('contactOrg', e.target.value)}
+              />
+            </Form.Item>
+            <Form.Item label={t('contact_url')}>
+              <Input
+                placeholder="https://example.com"
+                value={fields.contactUrl}
+                onChange={(e) => updateField('contactUrl', e.target.value)}
+              />
+            </Form.Item>
+          </div>
+          <p className="field-hint">{t('contact_hint')}</p>
+        </Form>
+      ),
+    },
+    {
+      key: 'email',
+      label: (
+        <span>
+          <MailOutlined /> {t('tab_email')}
+        </span>
+      ),
+      children: (
+        <Form layout="vertical">
+          <Form.Item
+            label={t('email_to')}
+            validateStatus={mode === 'email' ? inputError : ''}
+          >
+            <Input
+              placeholder="hello@example.com"
+              value={fields.emailTo}
+              onChange={(e) => updateField('emailTo', e.target.value)}
+            />
+          </Form.Item>
+          <Form.Item label={t('email_subject')}>
+            <Input
+              placeholder={t('email_subject_placeholder')}
+              value={fields.emailSubject}
+              onChange={(e) => updateField('emailSubject', e.target.value)}
+            />
+          </Form.Item>
+          <Form.Item label={t('email_body')}>
+            <TextArea
+              rows={2}
+              placeholder={t('email_body_placeholder')}
+              value={fields.emailBody}
+              onChange={(e) => updateField('emailBody', e.target.value)}
+            />
+          </Form.Item>
+        </Form>
+      ),
+    },
+    {
+      key: 'phone',
+      label: (
+        <span>
+          <PhoneOutlined /> {t('tab_phone')}
+        </span>
+      ),
+      children: (
+        <Form layout="vertical">
+          <Form.Item
+            label={t('phone_number')}
+            validateStatus={mode === 'phone' ? inputError : ''}
+          >
+            <Input
+              placeholder="+12025550100"
+              value={fields.phoneNumber}
+              onChange={(e) => updateField('phoneNumber', e.target.value)}
+            />
+          </Form.Item>
+          <p className="field-hint">{t('phone_hint')}</p>
+        </Form>
+      ),
+    },
+    {
+      key: 'sms',
+      label: (
+        <span>
+          <MessageOutlined /> {t('tab_sms')}
+        </span>
+      ),
+      children: (
+        <Form layout="vertical">
+          <Form.Item
+            label={t('phone_number')}
+            validateStatus={mode === 'sms' ? inputError : ''}
+          >
+            <Input
+              placeholder="+12025550100"
+              value={fields.smsNumber}
+              onChange={(e) => updateField('smsNumber', e.target.value)}
+            />
+          </Form.Item>
+          <Form.Item label={t('sms_body')}>
+            <TextArea
+              rows={2}
+              placeholder={t('sms_body_placeholder')}
+              value={fields.smsBody}
+              onChange={(e) => updateField('smsBody', e.target.value)}
+            />
+          </Form.Item>
+        </Form>
+      ),
+    },
+  ];
+
+  const faqIndices = [1, 2, 3, 4, 5, 6];
 
   return (
     <ConfigProvider
-    theme={{
-      algorithm: theme.darkAlgorithm,
-      token: {
-        colorPrimary: '#722ED1',
-      },
-    }}
-  >
-    <div className="App">
-      <header className='p-8'>
-        <h1>{ t('h1_title') }</h1>
-        <h2>{ t('desc') }</h2>
-        <p className="about-desc">{ t('about_desc') }</p>
-      </header>
-      <main className="pure-g">
-        <div className="pure-u-1  pure-u-md-1-2 pure-u-lg-1-4 p-16">
-          <Title level={3}>{ t('input_title') }</Title>
-          <hr/>
-          <Form
-            name="basic"
-            layout="vertical"
-            labelCol={{ span: 16 }}
-            wrapperCol={{ span: 16 }}
-          >
-            <Form.Item label={ t('input_label') } validateTrigger={'onChange'} validateStatus={qrCodeTextStatus}>
-              <Input minLength={1} placeholder={ t('input_label') } onChange={setQrCodeText} allowClear={true} value={qrCodeText} showCount={false} required />
-            </Form.Item>
-          </Form>
-        </div>
-        <div className="pure-u-1  pure-u-md-1-2 pure-u-lg-1-4 p-16">
-          <Title level={3}>{ t('add_icon_title') }</Title>
-          <hr/>
-          <Form
-            name="basic"
-            layout="vertical"
-            labelCol={{ span: 16 }}
-            wrapperCol={{ span: 16 }}
-          >
-            <Form.Item label={ t('icon_size') }>
-              <InputNumber aria-label={ t('icon_size') } min={32} max={512} value={iconSize} onChange={setIconSize} />
-            </Form.Item>
-            <Form.Item label={ t('add_icon_label') }>
-              <Space>
-                <Upload {...props}>
-                  <Button icon={<UploadOutlined />}>{  t('add_icon_label') }</Button>
-                </Upload>
-                <Button type="primary" onClick={removeIcon} danger>{ t('remove_icon') }</Button>
-              </Space>
-            </Form.Item>
-          </Form>
-        </div>
-        <div className="pure-u-1  pure-u-md-1-2 pure-u-lg-1-4 p-16">
-          <Title level={3}>{ t('qrcode_setting_title') }</Title>
-          <hr/>
-          <Form
-            name="basic"
-            layout="vertical"
-            labelCol={{ span: 16 }}
-            wrapperCol={{ span: 16 }}
-          >
-            <Form.Item label={ t('qrcode_size') }>
-              <InputNumber aria-label={ t('qrcode_size') } min={64} max={1024} value={qrCodeSize} onChange={setQrCodeSize} />
-            </Form.Item>
-            <Form.Item label={ t('bg_color') }>
-              <div style={ colorPickBgStyles.swatch } onClick={ () => {colorClick('bg')} }>
-                <div style={ colorPickBgStyles.color } />
-              </div>
-              { colorPickerBgProps.displayColorPicker ? <div style={ colorPickBgStyles.popover }>
-                <div style={ colorPickBgStyles.cover } onClick={ () => {colorClose('bg')} }/>
-                <SketchPicker color={ colorPickerBgProps.color } onChange={ (color) => {ColorChange(color, 'bg')} } />
-              </div> : null }
-            </Form.Item>
-            <Form.Item label={ t('qrcode_color') }>
-              <div style={ colorPickFgStyles.swatch } onClick={ () => {colorClick('fg')} }>
-                <div style={ colorPickFgStyles.color } />
-              </div>
-              { colorPickerFgProps.displayColorPicker ? <div style={ colorPickFgStyles.popover }>
-                <div style={ colorPickFgStyles.cover } onClick={ () => {colorClose('fg')} }/>
-                <SketchPicker color={ colorPickerFgProps.color } onChange={ (color) => {ColorChange(color, 'fg')} } />
-              </div> : null }
-            </Form.Item>
-          </Form>
-        </div>
-        <div className="pure-u-1  pure-u-md-1-2 pure-u-lg-1-4 p-16">
-          <Title level={3}>{ t('qrcode_output_title') }</Title>
-          <hr/>
-          <Form
-            name="basic"
-            layout="vertical"
-            labelCol={{ span: 16 }}
-            wrapperCol={{ span: 16 }}
-          >
-            <Form.Item label={ t('file_name') }>
-              <Input minLength={1} maxLength={2048} value={fileName} onChange={setFilename}  placeholder={ t('input_file_name') } />
-            </Form.Item>
-            <Button type="primary" icon={<DownloadOutlined />} onClick={download} >{ t('download') }</Button>
-          </Form>
-        </div>
-      </main>
-      <section>
-        <div id='container'></div>
-      </section>
-      <section className="faq p-16">
-        <Title level={3}>{ t('faq_title') }</Title>
-        <hr/>
-        <div className="faq-item">
-          <Title level={4}>{ t('faq_q1') }</Title>
-          <p>{ t('faq_a1') }</p>
-        </div>
-        <div className="faq-item">
-          <Title level={4}>{ t('faq_q2') }</Title>
-          <p>{ t('faq_a2') }</p>
-        </div>
-        <div className="faq-item">
-          <Title level={4}>{ t('faq_q3') }</Title>
-          <p>{ t('faq_a3') }</p>
-        </div>
-        <div className="faq-item">
-          <Title level={4}>{ t('faq_q4') }</Title>
-          <p>{ t('faq_a4') }</p>
-        </div>
-        <div className="faq-item">
-          <Title level={4}>{ t('faq_q5') }</Title>
-          <p>{ t('faq_a5') }</p>
-        </div>
-        <div className="faq-item">
-          <Title level={4}>{ t('faq_q6') }</Title>
-          <p>{ t('faq_a6') }</p>
-        </div>
-      </section>
-      <section className="guides p-16">
-        <Title level={3}>{ t('guides_title') }</Title>
-        <ul>
-          { guides.map((g) => (
-            <li key={g.slug}><a href={`/guides/${g.slug}/`}>{ t(g.key) }</a></li>
-          )) }
-        </ul>
-      </section>
-      <footer className="p-16">
-        <p>{ t('footer_privacy') }</p>
-        <nav className="footer-nav">
-          <a href="/guides/">{ t('nav_guides') }</a> · <a href="/about/">{ t('nav_about') }</a> · <a href="/privacy/">{ t('nav_privacy') }</a> · <a href="/contact/">{ t('nav_contact') }</a>
+      theme={{
+        algorithm: theme.darkAlgorithm,
+        token: {
+          colorPrimary: '#7c3aed',
+          colorBgContainer: '#1b2030',
+          colorBgElevated: '#23293d',
+          borderRadius: 8,
+        },
+      }}
+    >
+      <div className="App">
+        <nav className="site-topbar" aria-label="Main navigation">
+          <div className="topbar-inner">
+            <a href="/" className="brand-link">
+              <span className="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-6 4h2v2h-2v-2zm4 0h4v4h-4v-4zm-4 4h2v-2h-2v2z" />
+                </svg>
+              </span>
+              <span>QRCode Maker</span>
+            </a>
+            <div className="topbar-links">
+              <a href="/" className="active" aria-current="page">
+                {t('nav_generator')}
+              </a>
+              <a href="/guides/">{t('nav_guides')}</a>
+              <a href="/about/">{t('nav_about')}</a>
+              <a href="/contact/">{t('nav_contact')}</a>
+            </div>
+          </div>
         </nav>
-        <p>
-          © {new Date().getFullYear()} QRCode Maker · <a href="https://github.com/tedshd/tool" target="_blank" rel="noopener noreferrer">{ t('footer_source') }</a>
-        </p>
-      </footer>
-    </div>
-  </ConfigProvider>
+
+        <header className="hero">
+          <h1>{t('h1_title')}</h1>
+          <p className="hero-subtitle">{t('desc')}</p>
+          <p className="about-desc">{t('about_desc')}</p>
+        </header>
+
+        <main className="workspace">
+          {/* Left column: Input, Style, Logo */}
+          <div className="workspace-controls">
+            <section className="panel">
+              <div className="panel-header">
+                <span className="step-badge">1</span>
+                <Title level={3} className="panel-title">
+                  {t('section_content')}
+                </Title>
+              </div>
+              <Tabs
+                activeKey={mode}
+                onChange={(key) => {
+                  setMode(key);
+                  setInputError('');
+                }}
+                items={tabItems}
+                size="small"
+              />
+              {mode !== 'text' && userPayload && (
+                <div className="encoded-preview">
+                  <span className="encoded-label">{t('encoded_preview_label')}</span>
+                  <code>{userPayload}</code>
+                </div>
+              )}
+            </section>
+
+            <section className="panel">
+              <div className="panel-header">
+                <span className="step-badge">2</span>
+                <Title level={3} className="panel-title">
+                  {t('qrcode_setting_title')}
+                </Title>
+              </div>
+
+              <div className="setting-block">
+                <div className="setting-label-row">
+                  <label>{t('ec_level_label')}</label>
+                  <span className="setting-meta">
+                    {t('ec_recovery_hint', { pct: EC_LEVELS[errorCorrectionLevel].recoveryPct })}
+                  </span>
+                </div>
+                <Segmented
+                  block
+                  value={errorCorrectionLevel}
+                  onChange={setErrorCorrectionLevel}
+                  options={Object.entries(EC_LEVELS).map(([key, info]) => ({
+                    value: key,
+                    label: info.label,
+                  }))}
+                />
+              </div>
+
+              <div className="setting-grid-2">
+                <div className="setting-block">
+                  <div className="setting-label-row">
+                    <label htmlFor="qr-size-input">{t('qrcode_size')}</label>
+                    <InputNumber
+                      id="qr-size-input"
+                      aria-label={t('qrcode_size')}
+                      size="small"
+                      min={64}
+                      max={1024}
+                      step={16}
+                      value={qrSize}
+                      onChange={(val) => {
+                        if (typeof val === 'number') setQrSize(val);
+                      }}
+                    />
+                  </div>
+                  <Slider
+                    min={128}
+                    max={1024}
+                    step={16}
+                    value={qrSize}
+                    onChange={setQrSize}
+                  />
+                </div>
+
+                <div className="setting-block">
+                  <div className="setting-label-row">
+                    <label>{t('quiet_zone_label')}</label>
+                    <span className="setting-meta">
+                      {t('quiet_zone_value', { count: margin })}
+                    </span>
+                  </div>
+                  <Slider min={0} max={8} step={1} value={margin} onChange={setMargin} />
+                </div>
+              </div>
+
+              <div className="setting-block">
+                <div className="setting-label-row">
+                  <label>{t('colors_label')}</label>
+                  <Space size="small">
+                    <Button size="small" icon={<SwapOutlined />} onClick={swapColors}>
+                      {t('swap_colors')}
+                    </Button>
+                    <Button size="small" icon={<UndoOutlined />} onClick={resetColors}>
+                      {t('reset_colors')}
+                    </Button>
+                  </Space>
+                </div>
+                <div className="color-row">
+                  <div className="color-control">
+                    <span className="color-name">{t('qrcode_color')}</span>
+                    <button
+                      type="button"
+                      className="swatch-btn"
+                      onClick={() => setOpenPicker(openPicker === 'fg' ? null : 'fg')}
+                      aria-label={t('qrcode_color')}
+                    >
+                      <span
+                        className="swatch-chip"
+                        style={{ backgroundColor: fgColor.hex }}
+                      />
+                      <span className="swatch-hex">{fgColor.hex.toUpperCase()}</span>
+                    </button>
+                    {openPicker === 'fg' && (
+                      <div className="picker-popover">
+                        <div
+                          className="picker-cover"
+                          onClick={() => setOpenPicker(null)}
+                        />
+                        <SketchPicker
+                          disableAlpha
+                          color={fgColor.hex}
+                          onChange={(c) => setFgColor(c)}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="color-control">
+                    <span className="color-name">{t('bg_color')}</span>
+                    <button
+                      type="button"
+                      className="swatch-btn"
+                      onClick={() => setOpenPicker(openPicker === 'bg' ? null : 'bg')}
+                      aria-label={t('bg_color')}
+                    >
+                      <span
+                        className="swatch-chip"
+                        style={{ backgroundColor: bgColor.hex }}
+                      />
+                      <span className="swatch-hex">{bgColor.hex.toUpperCase()}</span>
+                    </button>
+                    {openPicker === 'bg' && (
+                      <div className="picker-popover">
+                        <div
+                          className="picker-cover"
+                          onClick={() => setOpenPicker(null)}
+                        />
+                        <SketchPicker
+                          disableAlpha
+                          color={bgColor.hex}
+                          onChange={(c) => setBgColor(c)}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="panel">
+              <div className="panel-header">
+                <span className="step-badge">3</span>
+                <Title level={3} className="panel-title">
+                  {t('add_icon_title')}
+                </Title>
+              </div>
+
+              <div className="logo-actions">
+                <Upload {...logoUploadProps}>
+                  <Button icon={<UploadOutlined />}>
+                    {logo ? t('replace_icon_label') : t('add_icon_label')}
+                  </Button>
+                </Upload>
+                {logo && (
+                  <Button
+                    danger
+                    icon={<DeleteOutlined />}
+                    onClick={() => setLogo(null)}
+                  >
+                    {t('remove_icon')}
+                  </Button>
+                )}
+                {logo && <span className="logo-filename">{logo.name}</span>}
+              </div>
+
+              {logo && (
+                <div className="logo-options">
+                  <div className="setting-block">
+                    <div className="setting-label-row">
+                      <label>{t('logo_size_pct')}</label>
+                      <span className="setting-meta">
+                        {logoWidthPct}% ({calculatedLogoPx} px)
+                      </span>
+                    </div>
+                    <Slider
+                      min={10}
+                      max={35}
+                      step={1}
+                      value={logoWidthPct}
+                      onChange={setLogoWidthPct}
+                    />
+                  </div>
+                  <div className="inline-toggle">
+                    <Switch
+                      size="small"
+                      checked={logoPadding}
+                      onChange={setLogoPadding}
+                    />
+                    <span>{t('logo_padding_label')}</span>
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
+
+          {/* Right column: Sticky Live Preview, Scanability Diagnostics & Export */}
+          <aside className="workspace-preview">
+            <div className="panel preview-panel">
+              <div className="preview-header">
+                <Title level={3} className="panel-title">
+                  {t('preview_title')}
+                </Title>
+                {isSample ? (
+                  <Tag color="purple">{t('sample_badge')}</Tag>
+                ) : (
+                  <Tag color="green">{t('live_badge')}</Tag>
+                )}
+              </div>
+
+              <div className="qr-stage">
+                {qrMeta.error ? (
+                  <div className="qr-error">{qrMeta.error}</div>
+                ) : (
+                  <div id="container" ref={canvasContainerRef} />
+                )}
+              </div>
+
+              {isSample && <p className="sample-note">{t('sample_note')}</p>}
+
+              {qrMeta.version && (
+                <div className="specs-strip">
+                  <span>
+                    <strong>V{qrMeta.version}</strong> ({qrMeta.modules}×{qrMeta.modules})
+                  </span>
+                  <span>
+                    <strong>EC {errorCorrectionLevel}</strong> ({EC_LEVELS[errorCorrectionLevel].recoveryPct}%)
+                  </span>
+                  <span>
+                    <strong>{qrSize}px</strong> (~{diagnostics.printWidthCm300} cm @ 300 DPI)
+                  </span>
+                </div>
+              )}
+
+              {/* Scanability Diagnostics */}
+              <div className={`health-box health-${diagnostics.status}`}>
+                <div className="health-title">
+                  {diagnostics.status === 'good' && (
+                    <>
+                      <CheckCircleOutlined /> <span>{t('health_good')}</span>
+                    </>
+                  )}
+                  {diagnostics.status === 'warning' && (
+                    <>
+                      <WarningOutlined /> <span>{t('health_warning')}</span>
+                    </>
+                  )}
+                  {diagnostics.status === 'error' && (
+                    <>
+                      <ExclamationCircleOutlined /> <span>{t('health_error')}</span>
+                    </>
+                  )}
+                </div>
+
+                <div className="health-metrics">
+                  <span>
+                    {t('metric_contrast')}: <strong>{diagnostics.contrastRatio}:1</strong>
+                  </span>
+                  <span>
+                    {t('metric_quiet_zone')}: <strong>{margin} mod</strong>
+                  </span>
+                  {logo && (
+                    <span>
+                      {t('metric_logo_area')}: <strong>~{diagnostics.logoAreaPct}%</strong>
+                    </span>
+                  )}
+                </div>
+
+                {diagnostics.warnings.length > 0 && (
+                  <ul className="health-warnings">
+                    {diagnostics.warnings.map((w) => {
+                      const { text, action } = renderWarningMessage(w);
+                      return (
+                        <li key={w.code} className={`warn-${w.level}`}>
+                          <span className="warn-icon">
+                            {w.level === 'info' ? <InfoCircleOutlined /> : <WarningOutlined />}
+                          </span>
+                          <span className="warn-body">
+                            {text}{' '}
+                            {action}
+                            {w.guide && (
+                              <a href={w.guide} className="warn-guide-link">
+                                {t('learn_more')}
+                              </a>
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+
+              {/* Export controls */}
+              <div className="export-box">
+                <Form layout="vertical">
+                  <Form.Item label={t('file_name')} className="filename-item">
+                    <Input
+                      minLength={1}
+                      maxLength={128}
+                      value={fileName}
+                      onChange={(e) => setFileName(e.target.value)}
+                      placeholder={t('input_file_name')}
+                    />
+                  </Form.Item>
+                </Form>
+                <div className="export-buttons">
+                  <Button
+                    type="primary"
+                    size="large"
+                    icon={<DownloadOutlined />}
+                    onClick={downloadPng}
+                    block
+                  >
+                    {t('download_png')}
+                  </Button>
+                  <div className="export-secondary">
+                    <Button
+                      icon={<DownloadOutlined />}
+                      onClick={downloadSvg}
+                      block
+                    >
+                      {t('download_svg')}
+                    </Button>
+                    <Button
+                      icon={<CopyOutlined />}
+                      onClick={copyPng}
+                      block
+                    >
+                      {t('copy_png')}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </main>
+
+        {/* Key Value Highlights */}
+        <section className="highlights">
+          <div className="highlight-card">
+            <h3>{t('highlight_1_title')}</h3>
+            <p>{t('highlight_1_desc')}</p>
+          </div>
+          <div className="highlight-card">
+            <h3>{t('highlight_2_title')}</h3>
+            <p>{t('highlight_2_desc')}</p>
+          </div>
+          <div className="highlight-card">
+            <h3>{t('highlight_3_title')}</h3>
+            <p>{t('highlight_3_desc')}</p>
+          </div>
+        </section>
+
+        {/* Guides */}
+        <section className="guides">
+          <div className="section-head">
+            <Title level={2}>{t('guides_title')}</Title>
+            <a href="/guides/" className="section-link">
+              {t('guides_view_all')} →
+            </a>
+          </div>
+          <div className="guide-grid">
+            {guides.map((g) => (
+              <a key={g.slug} href={`/guides/${g.slug}/`} className="guide-card">
+                <h3>{t(g.key)}</h3>
+                <p>{t(`${g.key}_desc`)}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="faq">
+          <Title level={2}>{t('faq_title')}</Title>
+          <div className="faq-list">
+            {faqIndices.map((idx) => (
+              <div className="faq-item" key={idx}>
+                <h3>{t(`faq_q${idx}`)}</h3>
+                <p>{t(`faq_a${idx}`)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <footer className="site-footer">
+          <p>{t('footer_privacy')}</p>
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <a href="/guides/">{t('nav_guides')}</a> ·{' '}
+            <a href="/about/">{t('nav_about')}</a> ·{' '}
+            <a href="/privacy/">{t('nav_privacy')}</a> ·{' '}
+            <a href="/terms/">{t('nav_terms')}</a> ·{' '}
+            <a href="/contact/">{t('nav_contact')}</a>
+          </nav>
+          <p>
+            © {new Date().getFullYear()} QRCode Maker by{' '}
+            <a
+              href="https://top9lab.tedshd.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Top9Lab
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://github.com/tedshd/tool"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('footer_source')}
+            </a>
+          </p>
+        </footer>
+      </div>
+    </ConfigProvider>
   );
 }
 
