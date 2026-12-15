@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wi-Fi QR Code String &amp; Escape Checker - QRCode Maker</title>
+    <meta name="description" content="Build and inspect standard WIFI: QR code strings locally in your browser. Automatically escape special characters (;, :, ,, \, and quotes) and verify every field before creating your Wi-Fi QR code." />
+    <link rel="canonical" href="https://qrcode-make.web.app/tools/wifi-string-checker/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Wi-Fi QR Code String & Escape Checker",
+        "url": "https://qrcode-make.web.app/tools/wifi-string-checker/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://qrcode-make.web.app/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Wi-Fi QR String & Escape Checker", "item": "https://qrcode-make.web.app/tools/wifi-string-checker/" }
+        ]
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/tools/">Calculators</a></span></nav>
+    <main>
+      <article>
+        <h1>Wi-Fi QR Code String &amp; Escape Checker</h1>
+        <p class="lead">Phone cameras parse Wi-Fi QR codes using semicolons and colons as field separators. If your network name or password contains special punctuation, unescaped characters can silently break login. Inspect the exact escaped string below — nothing leaves your browser.</p>
+
+        <div data-qr-tool="wifi-checker"></div>
+
+        <h2>Special characters that must be escaped</h2>
+        <p>According to the widely supported ZXing Wi-Fi QR specification (used by iOS Camera and Android), five characters inside the network name (<code>S</code>) or password (<code>P</code>) must be preceded by a backslash (<code>\</code>):</p>
+        <table>
+          <thead>
+            <tr><th>Character</th><th>Escaped form</th><th>Why it breaks unescaped codes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>\</code> (backslash)</td><td><code>\\</code></td><td>Starts an escape sequence for the next character</td></tr>
+            <tr><td><code>;</code> (semicolon)</td><td><code>\;</code></td><td>Terminates the current field early, truncating your SSID or password</td></tr>
+            <tr><td><code>,</code> (comma)</td><td><code>\,</code></td><td>Reserved delimiter in the specification</td></tr>
+            <tr><td><code>:</code> (colon)</td><td><code>\:</code></td><td>Separates field keys (<code>S:</code>, <code>P:</code>) from values</td></tr>
+            <tr><td><code>"</code> (double quote)</td><td><code>\"</code></td><td>Used by some parsers to quote hex strings</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip"><strong>Privacy &amp; security note:</strong> this checker runs 100% in JavaScript on your device, and the "Open Wi-Fi tab in QRCode Maker" link intentionally does <em>not</em> place your password in the URL. Always create Wi-Fi QR codes for a separate guest network rather than your primary home or office network.</div>
+
+        <section class="related">
+          <h3>Related tools &amp; guides</h3>
+          <ul>
+            <li><a href="/guides/where-to-use-qr-codes/">Guide: Where to use QR codes (Wi-Fi, menus, cards, posters)</a></li>
+            <li><a href="/tools/capacity-estimator/">QR Code Capacity &amp; Version Estimator</a></li>
+            <li><a href="/">Open QRCode Maker (Wi-Fi tab built in)</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+    <script src="/tools/qr-tools.js" defer></script>
+  </body>
+</html>

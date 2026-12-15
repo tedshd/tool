@@ -8,6 +8,7 @@
     <link rel="canonical" href="https://qrcode-make.web.app/guides/qr-code-size-for-print/" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -108,7 +109,7 @@
 
         <h2>Leave a quiet zone</h2>
         <p>Scanners find a QR code by its three large corner squares and by the empty border around it, which is called the quiet zone. The QR code standard recommends a quiet zone four modules wide. Text, photos, or a busy background pushed right up to the edge of the code are one of the most common reasons a printed code won't scan.</p>
-        <p>QRCode Maker adds a slim one-module border so the downloaded image doesn't waste space. When you place the image into a design, leave at least three more modules' worth of plain background around it. A simple way to do this: keep a margin of about 10% of the code's width on every side.</p>
+        <p>QRCode Maker defaults to a <strong>4-module quiet zone</strong> to match the ISO standard right out of the box, and lets you adjust the margin from 0 to 8 modules. If you reduce the margin to fit a tight layout, make sure your surrounding design provides enough plain background around the code.</p>
 
         <h2>From pixels to centimeters</h2>
         <p>Print size depends on the image's pixel width and the print resolution, measured in dots per inch (dpi): <code>inches = pixels ÷ dpi</code>, and one inch is 2.54 cm. Here's what the generator's sizes give you:</p>
@@ -124,6 +125,9 @@
         </table>
         <p>QR codes are made of flat squares with no fine detail, so they tolerate lower resolutions far better than photos do. For a large poster you can usually place a 1024 px image at a lower dpi without any loss in scanning. If you enlarge the image in a design tool, choose a "nearest neighbor" or "no smoothing" option so the edges of the squares stay sharp instead of blurry.</p>
 
+        <h2 id="calculator">Try the print size &amp; distance calculator</h2>
+        <div data-qr-tool="print-calculator"></div>
+
         <h2>Contrast matters as much as size</h2>
         <p>A bigger code won't save one with poor contrast. Use a dark code on a light background: black on white is the most reliable choice. Some phone readers can't decode inverted codes (light squares on a dark background) or pale colors such as yellow on white. If you customize colors, keep the code clearly darker than the background, and avoid glossy finishes that reflect light straight into the camera.</p>
 
@@ -136,7 +140,7 @@
         </ol>
 
         <div class="cta">
-          <p><strong>Ready to make one?</strong> <a href="/">Open QRCode Maker</a>, set the size up to 1024 px, and download a PNG ready for print.</p>
+          <p><strong>Ready to make one?</strong> <a href="/">Open QRCode Maker</a>, adjust your quiet zone and error correction, and download a PNG or print-ready SVG vector.</p>
         </div>
 
         <section class="related">
@@ -149,7 +153,8 @@
       </article>
     </main>
     <footer>
-      <p><a href="/">QRCode Maker</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/contact/">Contact</a></p>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
     </footer>
+    <script src="/tools/qr-tools.js" defer></script>
   </body>
 </html>
