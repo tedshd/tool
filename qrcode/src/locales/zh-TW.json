@@ -3,6 +3,7 @@
   "desc": "免費產生網址、Wi-Fi、名片等靜態 QR Code，支援 SVG 向量下載、容錯率切換與即時掃描風險檢查。",
   "about_desc": "所有運算都在瀏覽器本機完成，支援自訂容錯率（L/M/Q/H）、靜區邊距、顏色與中央 Logo，並提供即時對比度與可掃描性檢查，可直接匯出印刷級 PNG 或 SVG，無需註冊、絕不上傳資料。",
   "nav_generator": "產生器",
+  "nav_tools": "計算工具",
   "nav_guides": "教學指南",
   "nav_about": "關於本站",
   "nav_privacy": "隱私權政策",

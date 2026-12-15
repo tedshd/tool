@@ -101,17 +101,64 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+const VALID_MODES = ['text', 'wifi', 'contact', 'email', 'phone', 'sms'];
+const VALID_EC = ['L', 'M', 'Q', 'H'];
+
+function parseHexParam(raw, fallback) {
+  if (!raw) return fallback;
+  const clean = String(raw).replace(/^#/, '').trim();
+  const full = /^[0-9a-fA-F]{3}$/.test(clean)
+    ? clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2]
+    : /^[0-9a-fA-F]{6}$/.test(clean)
+      ? clean.toLowerCase()
+      : null;
+  if (!full) return fallback;
+  return {
+    hex: `#${full}`,
+    rgb: {
+      r: parseInt(full.slice(0, 2), 16),
+      g: parseInt(full.slice(2, 4), 16),
+      b: parseInt(full.slice(4, 6), 16),
+      a: 1,
+    },
+  };
+}
+
+function readInitialQueryPresets() {
+  if (typeof window === 'undefined' || !window.location?.search) return {};
+  const q = new URLSearchParams(window.location.search);
+  const modeParam = q.get('mode');
+  const ecParam = (q.get('ec') || '').toUpperCase();
+  const sizeNum = Number(q.get('size'));
+  const marginNum = q.has('margin') ? Number(q.get('margin')) : NaN;
+  const encParam = q.get('enc');
+
+  return {
+    mode: VALID_MODES.includes(modeParam) ? modeParam : 'text',
+    text: q.get('text') || '',
+    wifiSsid: q.get('ssid') || '',
+    wifiEncryption: ['WPA', 'WEP', 'nopass'].includes(encParam) ? encParam : 'WPA',
+    wifiHidden: q.get('hidden') === '1' || q.get('hidden') === 'true',
+    ec: VALID_EC.includes(ecParam) ? ecParam : 'M',
+    size: Number.isFinite(sizeNum) && sizeNum >= 64 && sizeNum <= 1024 ? sizeNum : 320,
+    margin: Number.isFinite(marginNum) && marginNum >= 0 && marginNum <= 8 ? marginNum : 4,
+    fg: parseHexParam(q.get('fg'), DEFAULT_FG),
+    bg: parseHexParam(q.get('bg'), DEFAULT_BG),
+  };
+}
+
 function App() {
   const { t, i18n } = useTranslation();
+  const initial = useMemo(() => readInitialQueryPresets(), []);
 
   // Content mode and structured fields
-  const [mode, setMode] = useState('text');
+  const [mode, setMode] = useState(initial.mode || 'text');
   const [fields, setFields] = useState({
-    text: '',
-    wifiSsid: '',
+    text: initial.text || '',
+    wifiSsid: initial.wifiSsid || '',
     wifiPassword: '',
-    wifiEncryption: 'WPA',
-    wifiHidden: false,
+    wifiEncryption: initial.wifiEncryption || 'WPA',
+    wifiHidden: Boolean(initial.wifiHidden),
     contactFirstName: '',
     contactLastName: '',
     contactPhone: '',
@@ -128,11 +175,11 @@ function App() {
   const [inputError, setInputError] = useState('');
 
   // QR appearance & technical settings
-  const [errorCorrectionLevel, setErrorCorrectionLevel] = useState('M');
-  const [qrSize, setQrSize] = useState(320);
-  const [margin, setMargin] = useState(4);
-  const [fgColor, setFgColor] = useState(DEFAULT_FG);
-  const [bgColor, setBgColor] = useState(DEFAULT_BG);
+  const [errorCorrectionLevel, setErrorCorrectionLevel] = useState(initial.ec || 'M');
+  const [qrSize, setQrSize] = useState(initial.size || 320);
+  const [margin, setMargin] = useState(initial.margin !== undefined ? initial.margin : 4);
+  const [fgColor, setFgColor] = useState(initial.fg || DEFAULT_FG);
+  const [bgColor, setBgColor] = useState(initial.bg || DEFAULT_BG);
   const [openPicker, setOpenPicker] = useState(null); // 'fg' | 'bg' | null
 
   // Logo settings
@@ -718,6 +765,7 @@ function App() {
               <a href="/" className="active" aria-current="page">
                 {t('nav_generator')}
               </a>
+              <a href="/tools/">{t('nav_tools')}</a>
               <a href="/guides/">{t('nav_guides')}</a>
               <a href="/about/">{t('nav_about')}</a>
               <a href="/contact/">{t('nav_contact')}</a>
@@ -1143,6 +1191,7 @@ function App() {
         <footer className="site-footer">
           <p>{t('footer_privacy')}</p>
           <nav className="footer-nav" aria-label="Footer navigation">
+            <a href="/tools/">{t('nav_tools')}</a> ·{' '}
             <a href="/guides/">{t('nav_guides')}</a> ·{' '}
             <a href="/about/">{t('nav_about')}</a> ·{' '}
             <a href="/privacy/">{t('nav_privacy')}</a> ·{' '}

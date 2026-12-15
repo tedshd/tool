@@ -8,6 +8,7 @@
     <link rel="canonical" href="https://qrcode-make.web.app/guides/qr-code-size-for-print/" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -124,6 +125,9 @@
         </table>
         <p>QR codes are made of flat squares with no fine detail, so they tolerate lower resolutions far better than photos do. For a large poster you can usually place a 1024 px image at a lower dpi without any loss in scanning. If you enlarge the image in a design tool, choose a "nearest neighbor" or "no smoothing" option so the edges of the squares stay sharp instead of blurry.</p>
 
+        <h2 id="calculator">Try the print size &amp; distance calculator</h2>
+        <div data-qr-tool="print-calculator"></div>
+
         <h2>Contrast matters as much as size</h2>
         <p>A bigger code won't save one with poor contrast. Use a dark code on a light background: black on white is the most reliable choice. Some phone readers can't decode inverted codes (light squares on a dark background) or pale colors such as yellow on white. If you customize colors, keep the code clearly darker than the background, and avoid glossy finishes that reflect light straight into the camera.</p>
 
@@ -149,7 +153,8 @@
       </article>
     </main>
     <footer>
-      <p><a href="/">QRCode Maker</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
     </footer>
+    <script src="/tools/qr-tools.js" defer></script>
   </body>
 </html>

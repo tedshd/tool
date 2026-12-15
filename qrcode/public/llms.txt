@@ -6,6 +6,14 @@
 
 - [QRCode Maker](https://qrcode-make.web.app/): The QR code generator (URL/Text, Wi-Fi, Contact, Email, Phone, SMS templates; L/M/Q/H error correction; quiet zone margin; center logo with optional background padding; real-time contrast and scanability checks; PNG, SVG, and clipboard export)
 
+## Calculators & Checkers
+
+- [QR Code Calculators](https://qrcode-make.web.app/tools/): Index of interactive QR code calculators and checkers
+- [Print Size & Distance Calculator](https://qrcode-make.web.app/tools/print-size-calculator/): Calculate minimum print width (cm/in), module size (mm), and PNG vs. SVG export settings from scanning distance, character count, error correction, and DPI
+- [Capacity & Version Estimator](https://qrcode-make.web.app/tools/capacity-estimator/): Detect Numeric, Alphanumeric, or Byte encoding mode and compare QR Version and grid density across L, M, Q, and H error correction
+- [Color Contrast & Inversion Checker](https://qrcode-make.web.app/tools/contrast-checker/): Check WCAG contrast ratio, detect risky inverted codes, and simulate dim room lighting or slight camera blur
+- [Wi-Fi QR String & Escape Checker](https://qrcode-make.web.app/tools/wifi-string-checker/): Inspect special-character escaping and validate standard WIFI: QR payloads locally in your browser
+
 ## Guides
 
 - [QR Code Guides](https://qrcode-make.web.app/guides/): Index of practical guides to making QR codes that scan

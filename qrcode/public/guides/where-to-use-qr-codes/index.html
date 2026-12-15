@@ -8,6 +8,7 @@
     <link rel="canonical" href="https://qrcode-make.web.app/guides/where-to-use-qr-codes/" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -96,6 +97,7 @@
         <pre>WIFI:T:WPA;S:CafeGuest;P:your-password;;</pre>
         <p><code>T</code> is the security type (<code>WPA</code> for WPA/WPA2/WPA3, <code>WEP</code>, or <code>nopass</code> for open networks), <code>S</code> is the network name, and <code>P</code> is the password. If the name or password contains <code>;</code>, <code>,</code>, <code>:</code>, or <code>\</code>, put a backslash before that character. The built-in camera apps on current iPhones and most Android phones offer to join the network directly. It's ideal for guest rooms, cafés, and offices.</p>
         <div class="tip"><strong>Privacy note:</strong> anyone who scans this code, or photographs it, gets your Wi-Fi password. Use it for a guest network, not your main one.</div>
+        <div id="wifi-checker" data-qr-tool="wifi-checker"></div>
 
         <h3>Call a phone number</h3>
         <pre>tel:+12025550100</pre>
@@ -133,7 +135,8 @@
       </article>
     </main>
     <footer>
-      <p><a href="/">QRCode Maker</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
     </footer>
+    <script src="/tools/qr-tools.js" defer></script>
   </body>
 </html>

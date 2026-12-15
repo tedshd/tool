@@ -20,22 +20,18 @@
 
 將互動式計算器嵌入對應指南頁（或做成獨立工具子頁），能顯著拉開與純文字教學頁的差異：
 
-- [ ] **列印尺寸與掃描距離計算器（Print Size & Distance Calculator）**
-  - 建議位置：嵌入 `/guides/qr-code-size-for-print/`（或獨立頁 `/guides/qr-code-size-for-print/#calculator`）
-  - 功能：輸入「預計掃描距離（cm / m / ft）」與「字元數／容錯率」及「印刷 DPI（150 / 300 / 600）」，即時計算：
-    - 建議最小印刷寬度（cm / in）
-    - 預估 QR Code Version 與單一 module 寬度（mm）
-    - 建議最低匯出像素（px）或建議改用 SVG
-    - 一鍵帶入尺寸參數開啟首頁產生器
-- [ ] **QR Code 容量與密度試算器（Capacity & Version Estimator）**
-  - 建議位置：嵌入容量／技術原理指南
-  - 功能：貼上一段文字或網址，即時對比 L / M / Q / H 四種容錯率下的 Version、網格尺寸（如 `25×25` vs `41×41`）與字元上限，讓使用者直觀看到縮短網址或移除 UTM 的差異。
-- [ ] **前景／背景對比度與反白檢查器（Color Contrast Checker for QR）**
-  - 建議位置：嵌入色彩設計／掃描排查指南
-  - 功能：挑選品牌前景色與背景色，即時顯示 WCAG 對比度比值、是否為反白風險、模擬低光源／微弱模糊下的可讀性，並一鍵帶入首頁產生器。
-- [ ] **Wi-Fi QR 字串預覽與跳脫檢查器**
-  - 建議位置：嵌入 Wi-Fi QR Code 專文
-  - 功能：輸入含 `;`、`:`、`\`、`"` 的 SSID 與密碼，即時顯示正確跳脫後的 `WIFI:` payload 並解說每個欄位的意義。
+- [x] **列印尺寸與掃描距離計算器（Print Size & Distance Calculator）**
+  - 已建立獨立頁 `/tools/print-size-calculator/` 並嵌入 `/guides/qr-code-size-for-print/#calculator`
+  - 功能：輸入「預計掃描距離（cm / m / in / ft）」與「字元數／容錯率」及「印刷 DPI（150 / 300 / 600）」，即時計算最小印刷寬度、總寬度（含 4 模組靜區）、QR Version、單一 module 寬度（mm）、PNG/SVG 匯出建議，並支援一鍵帶入首頁產生器。
+- [x] **QR Code 容量與密度試算器（Capacity & Version Estimator）**
+  - 已建立獨立頁 `/tools/capacity-estimator/`
+  - 功能：貼上一段文字或網址，自動偵測 Numeric / Alphanumeric / Byte（UTF-8）編碼模式，即時對比 L / M / Q / H 四種容錯率下的 Version、網格尺寸與容量使用率，並支援一鍵帶入首頁產生器。
+- [x] **前景／背景對比度與反白檢查器（Color Contrast Checker for QR）**
+  - 已建立獨立頁 `/tools/contrast-checker/`
+  - 功能：挑選品牌前景色與背景色，即時顯示 WCAG 對比度比值、反白風險、模擬正常／低光源／微弱模糊預覽，並支援一鍵帶入首頁產生器。
+- [x] **Wi-Fi QR 字串預覽與跳脫檢查器**
+  - 已建立獨立頁 `/tools/wifi-string-checker/` 並嵌入 `/guides/where-to-use-qr-codes/#wifi-checker`
+  - 功能：輸入含 `;`、`:`、`\`、`"`、`,` 的 SSID 與密碼，即時顯示正確跳脫後的 `WIFI:` payload、欄位解析、安全性提醒與一鍵複製／開啟首頁 Wi-Fi 分頁（密碼不經由 URL 傳遞）。
 
 ---
 

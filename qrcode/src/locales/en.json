@@ -3,6 +3,7 @@
   "desc": "Create static QR codes for links, Wi-Fi, contacts, and more — with SVG export, error correction control, and real-time scanability checks.",
   "about_desc": "Generate permanent, static QR codes directly in your browser. Customize error correction (L, M, Q, H), quiet zone margin, colors, and an optional center logo, check scanability in real time, and export print-ready PNG or SVG files — with zero uploads and no sign-up.",
   "nav_generator": "Generator",
+  "nav_tools": "Calculators",
   "nav_guides": "Guides",
   "nav_about": "About",
   "nav_privacy": "Privacy Policy",

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR Code Print Size &amp; Scanning Distance Calculator - QRCode Maker</title>
+    <meta name="description" content="Calculate the minimum QR code print width in centimeters and inches from scanning distance, character count, error correction level, and print DPI — with PNG and SVG export recommendations." />
+    <link rel="canonical" href="https://qrcode-make.web.app/tools/print-size-calculator/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "QR Code Print Size & Scanning Distance Calculator",
+        "url": "https://qrcode-make.web.app/tools/print-size-calculator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://qrcode-make.web.app/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Print Size & Distance Calculator", "item": "https://qrcode-make.web.app/tools/print-size-calculator/" }
+        ]
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/tools/">Calculators</a></span></nav>
+    <main>
+      <article>
+        <h1>QR Code Print Size &amp; Scanning Distance Calculator</h1>
+        <p class="lead">Enter how far away people will scan, how long your link or text is, and your print resolution to calculate a safe print width, individual module size, and whether to export PNG or SVG.</p>
+
+        <div data-qr-tool="print-calculator"></div>
+
+        <h2>How this calculator estimates safe print size</h2>
+        <p>A printed QR code fails for one of two geometric reasons: either the whole code is too small for the scanning distance, or the individual black squares (<em>modules</em>) are too tiny for the printer and camera to resolve clearly. This calculator checks both constraints and takes the larger requirement:</p>
+        <ul>
+          <li><strong>The 10:1 scanning distance rule:</strong> the QR pattern itself should be at least one tenth of the scanning distance, with a hard floor of <strong>2.0 cm (0.8 in)</strong> so phone cameras can focus cleanly at close range.</li>
+          <li><strong>Module density floor:</strong> longer links and higher error correction levels push the code into higher QR versions (more squares per side). Keeping each module at least ~0.45 mm wide at close range prevents ink bleed and camera focus issues.</li>
+          <li><strong>Quiet zone allowance:</strong> ISO 18004 recommends a 4-module empty border on every side. The calculator shows both the bare QR pattern width and the total artwork width including the 4-module quiet zone.</li>
+        </ul>
+
+        <h2>When should you choose SVG instead of PNG?</h2>
+        <p>For small items such as business cards or labels at 300 DPI, a 512 px or 1024 px PNG is sharp and effortless to drop into any layout. Once a code needs to be printed larger than roughly 8–10 cm (posters, counter signs, banners, or packaging dielines), downloading an <strong>SVG vector</strong> keeps every edge razor-sharp at any physical scale without blurry resampling.</p>
+
+        <section class="related">
+          <h3>Related tools &amp; guides</h3>
+          <ul>
+            <li><a href="/guides/qr-code-size-for-print/">Full guide: How big should a QR code be? Print size and scanning distance</a></li>
+            <li><a href="/tools/capacity-estimator/">QR Code Capacity &amp; Version Estimator</a></li>
+            <li><a href="/tools/contrast-checker/">QR Code Color Contrast &amp; Inversion Checker</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+    <script src="/tools/qr-tools.js" defer></script>
+  </body>
+</html>
