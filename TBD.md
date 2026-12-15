@@ -41,41 +41,41 @@
 
 ### Batch 1：高搜尋意圖、直接呼應現有工具功能（優先）
 
-- [ ] **QR Code 掃不出來的 10 個常見原因與排查清單**
+- [x] **QR Code 掃不出來的 10 個常見原因與排查清單**
   - Slug：`/guides/why-qr-code-wont-scan/`
   - 標題：`Why Won't My QR Code Scan? 10 Common Causes and Fixes`
   - 重點：對比度不足、反白顏色、靜區被裁切、Logo 過大超過容錯率、模組太密印太小、曲面／反光材質、鏡頭對焦距離、連結失效；附可勾選的印刷前檢查清單與 SVG 對照圖。
-- [ ] **Wi-Fi QR Code 完整指南：iPhone / Android 支援度與訪客網路安全**
+- [x] **Wi-Fi QR Code 完整指南：iPhone / Android 支援度與訪客網路安全**
   - Slug：`/guides/wifi-qr-code-guide/`
   - 標題：`How to Make a Wi-Fi QR Code (and Keep Your Network Safe)`
   - 重點：WPA/WPA2/WPA3 vs WEP vs 開放網路、隱藏 SSID（`H:true`）、特殊字元跳脫規則、iOS 與 Android 實測掃描行為、為何不該印出主網路密碼（訪客網路隔離建議）。
-- [ ] **SVG vs PNG：印刷與數位用途該選哪種 QR Code 格式？**
+- [x] **SVG vs PNG：印刷與數位用途該選哪種 QR Code 格式？**
   - Slug：`/guides/svg-vs-png-qr-codes/`
   - 標題：`SVG vs. PNG QR Codes: Which Format Should You Use for Print and Web?`
   - 重點：向量與點陣放大差異（附 SVG 銳利 vs PNG 模糊對照圖）、Illustrator / Figma / Canva / Word 匯入建議、300 DPI 與 150 DPI 實務、SVG 內嵌 Logo 時的注意事項。
 
 ### Batch 2：名片、色彩與印刷實務深度文
 
-- [ ] **名片聯絡人 QR Code：MECARD 與 vCard 差異與手機實測比較**
+- [x] **名片聯絡人 QR Code：MECARD 與 vCard 差異與手機實測比較**
   - Slug：`/guides/mecard-vs-vcard-qr-codes/`
   - 標題：`MECARD vs. vCard QR Codes for Business Cards: Which Scans Better?`
   - 重點：同樣聯絡資訊在 MECARD 與 vCard 下的字元數與 QR 網格密度對比圖、iPhone / Android 匯入欄位差異、何時該改用個人短網址取代直接寫入名片資料。
-- [ ] **彩色與品牌化 QR Code 設計規範：對比度、反白與印刷材質**
+- [x] **彩色與品牌化 QR Code 設計規範：對比度、反白與印刷材質**
   - Slug：`/guides/qr-code-color-and-contrast/`
   - 標題：`QR Code Color and Contrast Rules: Designing Branded Codes That Always Scan`
   - 重點：對比度門檻（4.5:1 以上）、為什麼紅／黃／淺灰常失敗、深色海報上如何加白色底框（而不是反白）、霧面 vs 亮面護貝與金屬／玻璃表面反光實測。
-- [ ] **QR Code 靜區（Quiet Zone）詳解：為什麼切掉白邊就會掃不到？**
+- [x] **QR Code 靜區（Quiet Zone）詳解：為什麼切掉白邊就會掃不到？**
   - Slug：`/guides/qr-code-quiet-zone/`
   - 標題：`What Is a QR Code Quiet Zone (and How Much Margin Do You Need)?`
   - 重點：ISO 18004 4-module 規範、掃描器如何辨識三個定位角（Finder Patterns）、在深色背景或照片排版時的安全底框做法（附 SVG 圖解）。
 
 ### Batch 3：進階規格、安全與資料容量
 
-- [ ] **QR Code 最多能塞多少字？Version 1–40 與四種編碼模式解析**
+- [x] **QR Code 最多能塞多少字？Version 1–40 與四種編碼模式解析**
   - Slug：`/guides/qr-code-data-capacity/`
   - 標題：`How Much Data Fits in a QR Code? Versions, Modes, and Practical Limits`
   - 重點：Numeric / Alphanumeric / Byte / Kanji 四種編碼模式差異、為什麼全大寫網址或純數字更省格數、L/M/Q/H 容量對照表、實務上建議不超過 Version 6–10 的原因。
-- [ ] **QR Code 安全與防釣魚（Quishing）指南：給製作方與掃描方的建議**
+- [x] **QR Code 安全與防釣魚（Quishing）指南：給製作方與掃描方的建議**
   - Slug：`/guides/qr-code-security-and-phishing/`
   - 標題：`QR Code Safety: How to Spot Fake Codes and Protect Your Customers`
   - 重點：貼紙覆蓋竄改風險、不該在海報放無說明的裸碼、搭配可讀短網址建立信任、公開場合防範 Wi-Fi / 付款碼遭調包的檢查方式。

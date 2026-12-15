@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>QR Code Guides - QRCode Maker</title>
-    <meta name="description" content="Practical guides to making QR codes that scan: print sizes, adding logos, where to use QR codes, and static vs. dynamic codes." />
+    <meta name="description" content="12 practical guides to making QR codes that scan: print size, quiet zones, brand colors, logos, SVG vs. PNG, Wi-Fi, MECARD vs. vCard, capacity limits, troubleshooting, and safety." />
     <link rel="canonical" href="https://qrcode-make.web.app/guides/" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/pages.css" />
@@ -33,24 +33,65 @@
     <nav class="site-nav"><a href="/">← Back to QRCode Maker</a></nav>
     <main>
       <h1>QR Code Guides</h1>
-      <p class="lead">Practical advice for making QR codes that look good, scan every time, and keep working for years.</p>
+      <p class="lead">Practical, diagram-backed advice for making QR codes that look great, scan on every phone, and keep working for years. Need quick numbers? Try our <a href="/tools/">interactive QR code calculators</a>.</p>
 
+      <h2>Print size, layout &amp; file formats</h2>
       <ul class="guide-list">
         <li>
           <a href="/guides/qr-code-size-for-print/">How big should a QR code be? Print size and scanning distance</a>
-          <p>The 10:1 distance rule, minimum sizes for business cards and posters, quiet zones, and how pixels become centimeters.</p>
+          <p>The 10:1 distance rule, minimum sizes for business cards and posters, quiet zones, pixel-to-cm tables, and an embedded print calculator.</p>
+        </li>
+        <li>
+          <a href="/guides/svg-vs-png-qr-codes/">SVG vs. PNG QR codes: which format should you use for print and web?</a>
+          <p>Vector scaling vs. raster DPI, pure 100% K black for offset printing, design app compatibility, and embedded logos.</p>
+        </li>
+        <li>
+          <a href="/guides/qr-code-quiet-zone/">What is a QR code quiet zone (and how much margin do you need)?</a>
+          <p>Why ISO 18004 requires a 4-module empty border around the grid and how to place codes cleanly on dark or busy layouts.</p>
+        </li>
+        <li>
+          <a href="/guides/qr-code-data-capacity/">How much data fits in a QR code? Versions, modes, and practical limits</a>
+          <p>Versions 1–40, Numeric vs. Alphanumeric vs. UTF-8 Byte modes, and an interactive version estimator.</p>
+        </li>
+      </ul>
+
+      <h2>Design, logos &amp; troubleshooting</h2>
+      <ul class="guide-list">
+        <li>
+          <a href="/guides/why-qr-code-wont-scan/">Why won't my QR code scan? 10 common causes and fixes</a>
+          <p>A step-by-step diagnostic guide covering contrast, inversion, quiet zones, oversized logos, glare, and syntax errors.</p>
+        </li>
+        <li>
+          <a href="/guides/qr-code-color-and-contrast/">QR code color and contrast rules: designing branded codes that always scan</a>
+          <p>Contrast thresholds, why inverted codes and yellows fail, print finishes, and an interactive color contrast checker.</p>
         </li>
         <li>
           <a href="/guides/qr-code-logo-error-correction/">How to add a logo to a QR code without breaking it</a>
-          <p>How error correction levels L, M, Q, and H work, how big your logo can safely be, and design tips for branded codes.</p>
+          <p>How error correction levels L, M, Q, and H work, safe logo width ratios, and design tips for branded codes.</p>
         </li>
+      </ul>
+
+      <h2>Use cases, formats &amp; security</h2>
+      <ul class="guide-list">
         <li>
           <a href="/guides/where-to-use-qr-codes/">Where to use QR codes: business cards, menus, posters, and Wi-Fi</a>
           <p>Advice for each kind of placement, plus ready-to-copy formats for Wi-Fi, phone, email, text, and contact codes.</p>
         </li>
         <li>
+          <a href="/guides/wifi-qr-code-guide/">How to make a Wi-Fi QR code (and keep your network safe)</a>
+          <p>WPA/WPA2/WPA3 vs. open networks, special-character escaping with an interactive checker, and guest network security.</p>
+        </li>
+        <li>
+          <a href="/guides/mecard-vs-vcard-qr-codes/">MECARD vs. vCard QR codes for business cards: which scans better?</a>
+          <p>Byte size and grid density comparison for contact cards, phone support, and when a short personal link wins.</p>
+        </li>
+        <li>
           <a href="/guides/static-vs-dynamic-qr-codes/">Static vs. dynamic QR codes: which one do you need?</a>
-          <p>What you get, and what you risk, with subscription QR codes, and how to get editable links and scan stats without one.</p>
+          <p>What you get, and what you risk, with subscription QR codes, and how to get editable links and scan stats without lock-in.</p>
+        </li>
+        <li>
+          <a href="/guides/qr-code-security-and-phishing/">QR code safety: how to spot fake codes and protect your customers</a>
+          <p>How sticker overlays and phishing ("quishing") work, five safe scanning habits, and how businesses can build trustworthy signage.</p>
         </li>
       </ul>
     </main>

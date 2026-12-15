@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MECARD vs. vCard QR Codes for Business Cards: Which Scans Better? - QRCode Maker</title>
+    <meta name="description" content="Compare MECARD and vCard 3.0 formats for contact QR codes: byte size, QR grid density, iPhone and Android support, and when a short personal link beats both." />
+    <link rel="canonical" href="https://qrcode-make.web.app/guides/mecard-vs-vcard-qr-codes/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "MECARD vs. vCard QR Codes for Business Cards: Which Scans Better?",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "author": { "@type": "Organization", "name": "QRCode Maker", "url": "https://qrcode-make.web.app/" },
+        "mainEntityOfPage": "https://qrcode-make.web.app/guides/mecard-vs-vcard-qr-codes/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcode-make.web.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "MECARD vs. vCard QR Codes", "item": "https://qrcode-make.web.app/guides/mecard-vs-vcard-qr-codes/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/guides/">Guides</a></span></nav>
+    <main>
+      <article>
+        <h1>MECARD vs. vCard QR Codes for Business Cards: Which Scans Better?</h1>
+        <p class="updated">Published December 15, 2026</p>
+
+        <p class="lead">Put a contact QR code on a business card and someone can save your phone number and email in one tap. Two plain-text formats make this work offline — <strong>MECARD</strong> and <strong>vCard</strong> — and they produce noticeably different QR code densities on a small 2–3 cm card.</p>
+
+        <h2>The key difference: compact squares vs. extra fields</h2>
+        <p><strong>MECARD</strong> was originally designed by NTT DoCoMo specifically for mobile QR codes. It packs everything onto one tight line with short tags (<code>N:</code>, <code>TEL:</code>, <code>EMAIL:</code>). <strong>vCard 3.0</strong> is the universal address-book standard used by Apple Contacts, Google Contacts, and Outlook; it supports job titles, multiple phone types, and structured mailing addresses, but wraps every contact in verbose headers and line breaks.</p>
+        <p>Look at the exact same five details encoded in both formats:</p>
+        <pre>MECARD:N:Doe,Jane;TEL:+12025550100;EMAIL:jane@example.com;ORG:Acme Studio;URL:https://example.com;;</pre>
+        <pre>BEGIN:VCARD
+VERSION:3.0
+N:Doe;Jane;;;
+FN:Jane Doe
+ORG:Acme Studio
+TEL;TYPE=CELL:+12025550100
+EMAIL:jane@example.com
+URL:https://example.com
+END:VCARD</pre>
+        <figure>
+          <img src="/guides/img/qr-code-mecard-vs-vcard.svg" width="682" height="410" alt="Side-by-side comparison of MECARD (99 bytes, version 6, 41 by 41 grid) versus vCard 3.0 (149 bytes, version 8, 49 by 49 grid) for the same contact" loading="lazy" />
+          <figcaption>Exact same contact info at level M error correction. MECARD needs 99 bytes (Version 6, 41×41), while vCard 3.0 needs 149 bytes (Version 8, 49×49) — making each square roughly 20% narrower on a business card.</figcaption>
+        </figure>
+
+        <h2>Feature and compatibility comparison</h2>
+        <table>
+          <thead>
+            <tr><th></th><th>MECARD</th><th>vCard 3.0</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Typical size</td><td>~80–110 bytes (Version 5–6)</td><td>~140–240 bytes (Version 8–11)</td></tr>
+            <tr><td>Works offline?</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>iPhone Camera support</td><td>Yes (prompts to add contact)</td><td>Yes (full field mapping)</td></tr>
+            <tr><td>Android Camera / Lens</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Job title &amp; multiple phones</td><td>Limited (<code>NOTE:</code> workaround)</td><td>Full support (<code>TITLE</code>, <code>WORK</code>, <code>CELL</code>)</td></tr>
+            <tr><td>Best print size on cards</td><td>2.5 cm+ scans cleanly</td><td>3.0–3.5 cm+ recommended</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Why QRCode Maker's Contact tab uses MECARD</h2>
+        <p>Standard business cards are only 85–90 mm wide, leaving barely 2.5–3 cm for a QR code plus its quiet zone. Dropping two full QR versions makes every square larger, faster to focus in conference-hall lighting, and far more forgiving if your card uses textured cotton paper. That is why the built-in <strong>Contact</strong> tab in <a href="/?mode=contact">QRCode Maker</a> builds compact MECARD payloads automatically.</p>
+        <p>If you genuinely need a vCard 3.0 block (for example, to include both a job title and a full street address), you can still paste a vCard string directly into the <strong>URL / Text</strong> tab — just make the printed code larger and avoid adding a center logo on top of a dense Version 9+ grid.</p>
+
+        <h2>A third option worth considering: a short personal URL</h2>
+        <p>Before printing 500 business cards, ask one question: <em>will your phone number, job title, or company change in the next two years?</em></p>
+        <ul>
+          <li>A <strong>MECARD or vCard QR code</strong> works with zero internet connection (great for basement trade shows and flights), but cannot be edited after printing.</li>
+          <li>A <strong>short personal URL</strong> (like <code>https://yourdomain.com/jane</code>) fits into a tiny <strong>Version 2 (25×25)</strong> QR code that scans instantaneously from across a desk — and you can update your contact details or put a downloadable <code>.vcf</code> button right on that page anytime.</li>
+        </ul>
+
+        <div class="tip"><strong>Quick rule:</strong> Print a <strong>MECARD</strong> code when offline reliability matters and you only need name, phone, email, and website. Print a <strong>short URL</strong> when you want the cleanest 2 cm code on a minimalist card or expect your role to change.</div>
+
+        <div class="cta">
+          <p><strong>Build a business-card code:</strong> <a href="/?mode=contact">Open the Contact tab in QRCode Maker</a> to generate a compact MECARD SVG or PNG, or compare character density in the <a href="/tools/capacity-estimator/">Capacity &amp; Version Estimator</a>.</p>
+        </div>
+
+        <section class="related">
+          <h3>Related guides</h3>
+          <ul>
+            <li><a href="/guides/where-to-use-qr-codes/">Where to Use QR Codes: Business Cards, Menus, Posters, and Wi-Fi</a></li>
+            <li><a href="/guides/qr-code-data-capacity/">How Much Data Fits in a QR Code? Versions, Modes, and Limits</a></li>
+            <li><a href="/guides/static-vs-dynamic-qr-codes/">Static vs. Dynamic QR Codes: Which One Do You Need?</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+  </body>
+</html>
