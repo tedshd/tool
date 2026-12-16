@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SVG vs. PNG QR Codes: Which Format Should You Use for Print and Web? - QRCode Maker</title>
+    <meta name="description" content="Compare SVG and PNG QR codes for posters, business cards, packaging, and web pages: vector scaling, DPI math, design app compatibility, and how logos behave in each format." />
+    <link rel="canonical" href="https://qrcode-make.web.app/guides/svg-vs-png-qr-codes/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "SVG vs. PNG QR Codes: Which Format Should You Use for Print and Web?",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "author": { "@type": "Organization", "name": "QRCode Maker", "url": "https://qrcode-make.web.app/" },
+        "mainEntityOfPage": "https://qrcode-make.web.app/guides/svg-vs-png-qr-codes/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcode-make.web.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "SVG vs. PNG QR Codes", "item": "https://qrcode-make.web.app/guides/svg-vs-png-qr-codes/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/guides/">Guides</a></span></nav>
+    <main>
+      <article>
+        <h1>SVG vs. PNG QR Codes: Which Format Should You Use for Print and Web?</h1>
+        <p class="updated">Published December 15, 2026</p>
+
+        <p class="lead">When you finish customizing a QR code, you have two main download formats: PNG and SVG. Both look identical at normal screen size, yet picking the wrong one for a poster, banner, or packaging run can leave you with fuzzy squares. Here is how to choose in ten seconds — and what happens under the hood.</p>
+
+        <h2>The quick recommendation</h2>
+        <ul>
+          <li><strong>Download SVG</strong> for anything headed to a designer or print shop: business cards, flyers, packaging dielines, trade-show banners, vinyl decals, and laser engraving.</li>
+          <li><strong>Download PNG</strong> (512 px or 1024 px) for websites, slide decks, email signatures, Google Docs, Word documents, and messaging apps that don't accept SVG uploads.</li>
+        </ul>
+
+        <h2>Why SVG stays razor-sharp at every size</h2>
+        <p>A <strong>PNG</strong> stores a fixed grid of colored pixels. If you download a 200 × 200 px PNG and scale it up on an A1 poster, layout software blends neighboring pixels together to fill the gaps, turning crisp black-and-white corners into soft gray halos.</p>
+        <p>An <strong>SVG</strong> (Scalable Vector Graphics) describes every square with exact mathematical coordinates. Whether you shrink it onto a 2 cm product label or blow it up to a 2-meter shop banner, the printer renders every corner at its full native resolution with zero blur.</p>
+        <figure>
+          <img src="/guides/img/qr-code-svg-vs-png.svg" width="680" height="402" alt="Zoomed corner of a QR code showing crisp SVG vector squares on the left versus blurry upscaled PNG edges on the right" loading="lazy" />
+          <figcaption>Enlarged view of a finder pattern corner. Vector SVG keeps crisp 90-degree edges at any physical scale, while an upscaled low-resolution PNG loses edge contrast.</figcaption>
+        </figure>
+
+        <h2>Side-by-side comparison</h2>
+        <table>
+          <thead>
+            <tr><th></th><th>SVG (Vector)</th><th>PNG (Raster)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Scaling quality</td><td>Infinite — sharp from 2 cm to billboard size</td><td>Fixed — blurs if enlarged beyond its DPI budget</td></tr>
+            <tr><td>File size</td><td>Tiny (typically 1.5–4 KB without a raster logo)</td><td>Small (typically 3–25 KB)</td></tr>
+            <tr><td>Print workflows</td><td>Illustrator, Figma, InDesign, Affinity, Canva, CorelDRAW</td><td>Works for small prints when exported at 512–1024 px</td></tr>
+            <tr><td>Office &amp; chat apps</td><td>Sometimes blocked in email clients and older Word versions</td><td>Universal — works everywhere</td></tr>
+            <tr><td>CMYK / spot colors</td><td>Easy to recolor to 100% K (pure black) in vector editors</td><td>RGB only; converts to rich 4-color black unless processed</td></tr>
+          </tbody>
+        </table>
+
+        <h2>A print-shop detail designers love: pure black (100% K)</h2>
+        <p>When an RGB PNG is placed into a CMYK print document, black (<code>#000000</code>) often converts into a four-ink mix (C+M+Y+K). On offset presses, even a tiny plate misregistration creates colored fringes around small QR modules. With an <strong>SVG</strong>, your designer can select the vector path in Illustrator or InDesign and assign <strong>0/0/0/100 K</strong> (pure black) in two clicks, keeping every edge razor-clean.</p>
+
+        <h2>What if you embed a center logo?</h2>
+        <p>When you upload a PNG or JPG logo and export an SVG from <a href="/">QRCode Maker</a>, the QR pattern itself remains pure vector paths while your logo is embedded inside the SVG. For maximum print sharpness on a large poster, upload a high-resolution logo (or an SVG logo) — or export the bare QR code as SVG and drop your vector brand logo onto the center layer in your design tool.</p>
+
+        <h2>When PNG is perfectly fine for print</h2>
+        <p>You don't always need SVG. Because QR codes are flat squares, a <strong>1024 × 1024 px PNG</strong> prints cleanly up to <strong>8.7 cm at 300 DPI</strong> and <strong>17.3 cm at 150 DPI</strong> — more than enough for business cards, menus, flyers, and most product labels. If you ever need to enlarge a PNG in Photoshop or GIMP, choose <em>Nearest Neighbor</em> resampling so the squares stay hard-edged instead of blurry.</p>
+
+        <div class="cta">
+          <p><strong>Need both formats?</strong> <a href="/">Open QRCode Maker</a> to generate your code once and download both PNG and SVG with one click — or check your exact pixel requirements in the <a href="/tools/print-size-calculator/">Print Size Calculator</a>.</p>
+        </div>
+
+        <section class="related">
+          <h3>Related guides</h3>
+          <ul>
+            <li><a href="/guides/qr-code-size-for-print/">How Big Should a QR Code Be? Print Size and Scanning Distance</a></li>
+            <li><a href="/guides/qr-code-quiet-zone/">What Is a QR Code Quiet Zone?</a></li>
+            <li><a href="/guides/why-qr-code-wont-scan/">Why Won't My QR Code Scan? 10 Common Causes and Fixes</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why Won't My QR Code Scan? 10 Common Causes and Fixes - QRCode Maker</title>
+    <meta name="description" content="Troubleshoot a QR code that refuses to scan: 10 real-world causes including low contrast, inverted colors, missing quiet zone, oversized logos, dense data, glare, and broken links — with step-by-step fixes." />
+    <link rel="canonical" href="https://qrcode-make.web.app/guides/why-qr-code-wont-scan/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Why Won't My QR Code Scan? 10 Common Causes and Fixes",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "author": { "@type": "Organization", "name": "QRCode Maker", "url": "https://qrcode-make.web.app/" },
+        "mainEntityOfPage": "https://qrcode-make.web.app/guides/why-qr-code-wont-scan/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcode-make.web.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Why Won't My QR Code Scan?", "item": "https://qrcode-make.web.app/guides/why-qr-code-wont-scan/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/guides/">Guides</a></span></nav>
+    <main>
+      <article>
+        <h1>Why Won't My QR Code Scan? 10 Common Causes and Fixes</h1>
+        <p class="updated">Published December 15, 2026</p>
+
+        <p class="lead">Nothing sinks a printed campaign faster than a QR code that makes people wave their phone back and forth in frustration. Nearly every scan failure comes down to a handful of predictable visual, geometric, or formatting mistakes. Work through these ten causes in order to find what went wrong and fix it fast.</p>
+
+        <h2>1. Insufficient color contrast</h2>
+        <p>Phone cameras convert the code into high-contrast black and white pixels before decoding. Pale colors (yellow, light gray, cyan, pastel pink) on a white background often look clear on a backlit monitor but lose contrast on matte paper or in dim restaurant lighting. Aim for a contrast ratio of at least <strong>4.5:1</strong>, and ideally <strong>7:1 or higher</strong> for print.</p>
+        <figure>
+          <img src="/guides/img/qr-code-contrast-examples.svg" width="852" height="304" alt="Four QR codes comparing black on white, deep navy on white, inverted white on charcoal, and low-contrast yellow on white" loading="lazy" />
+          <figcaption>Dark modules on a light background give the camera clean edges. Low-contrast yellows and inverted schemes are the fastest way to lose scans.</figcaption>
+        </figure>
+        <p><strong>Fix:</strong> Test your brand palette in our <a href="/tools/contrast-checker/">Color Contrast &amp; Inversion Checker</a> before exporting, or revert to dark charcoal/black on white.</p>
+
+        <h2>2. Inverted colors (light squares on a dark background)</h2>
+        <p>Standard QR code scanners look for three dark finder squares surrounded by a light border. Some modern phone cameras can decode inverted codes (white squares on a dark poster), while older Android devices, in-app scanners, and retail readers ignore them completely.</p>
+        <p><strong>Fix:</strong> Place a solid white or off-white card behind the QR code on dark designs instead of inverting the modules.</p>
+
+        <h2>3. Missing or crowded quiet zone</h2>
+        <p>The empty border around the QR code — called the <em>quiet zone</em> — tells the camera where the code stops and the surrounding layout begins. If text, borders, drop shadows, or a photo press right up against the corner squares, the scanner cannot lock onto the finder patterns.</p>
+        <p><strong>Fix:</strong> Keep at least <strong>4 modules</strong> of solid light background on every side. See our <a href="/guides/qr-code-quiet-zone/">Quiet Zone guide</a> for layout examples.</p>
+
+        <h2>4. Logo covers too much of the pattern</h2>
+        <p>Adding a logo works only because QR codes include error correction data. At medium (M) error correction, the code can recover roughly 15% of missing data — and that budget must also cover smudges, curvature, and glare. A wide rectangular wordmark or a 35–40% center logo easily exhausts error correction.</p>
+        <p><strong>Fix:</strong> Keep a square logo at or below 20–25% of the QR width at level M, or switch to <strong>level Q (25%) or H (30%)</strong> error correction. Read our <a href="/guides/qr-code-logo-error-correction/">logo and error correction guide</a> for safe ratios.</p>
+
+        <h2>5. Printed too small for the scanning distance or data density</h2>
+        <p>Two separate limits apply: the code should be at least <strong>2 × 2 cm</strong> so phones can focus, and at least one tenth of the scanning distance (10:1 rule). Even at 3 cm wide, a 250-character tracking URL packs tiny half-millimeter squares that blur together on cheap paper.</p>
+        <p><strong>Fix:</strong> Shorten the URL (strip unnecessary UTM parameters) and check your exact dimensions in the <a href="/tools/print-size-calculator/">Print Size &amp; Distance Calculator</a>.</p>
+
+        <h2>6. Blurry upscaled PNG</h2>
+        <p>Exporting a small 120 px or 200 px PNG and stretching it onto a poster causes design software to smooth the edges into soft gray gradients, ruining the sharp module boundaries cameras expect.</p>
+        <p><strong>Fix:</strong> Export an <strong>SVG vector</strong> for anything printed larger than a business card, or export a 1024 px PNG and disable smoothing when scaling. See <a href="/guides/svg-vs-png-qr-codes/">SVG vs. PNG QR Codes</a>.</p>
+
+        <h2>7. Glare, reflections, or curved surfaces</h2>
+        <p>Glossy lamination, glass shop windows, metallic foil, and curved beverage bottles bend or reflect overhead lights straight into the phone's lens, creating bright white patches that erase modules.</p>
+        <p><strong>Fix:</strong> Choose matte lamination for menus and signs, place codes on flat box faces rather than narrow bottle necks, and test under the actual venue lighting.</p>
+
+        <h2>8. Broken formatting in special QR types (Wi-Fi, MECARD, Email)</h2>
+        <p>Sometimes the camera scans the QR code just fine, yet nothing happens — or Wi-Fi refuses to connect. Common culprits include unescaped semicolons (<code>;</code>) or colons (<code>:</code>) in a Wi-Fi password, a missing <code>https://</code> scheme on a link, or malformed MECARD delimiters.</p>
+        <p><strong>Fix:</strong> Use structured templates in <a href="/">QRCode Maker</a> instead of hand-typing payloads, or validate your Wi-Fi payload with the <a href="/tools/wifi-string-checker/">Wi-Fi QR String &amp; Escape Checker</a>.</p>
+
+        <h2>9. Expired dynamic redirect or dead destination link</h2>
+        <p>If a code used to scan and suddenly lands on an error or billing page, the QR pattern itself isn't broken — a third-party dynamic redirect service expired or the destination page moved.</p>
+        <p><strong>Fix:</strong> Generate a <a href="/guides/static-vs-dynamic-qr-codes/">static QR code</a> pointing to a short, permanent URL on your own domain so no subscription can ever deactivate your printed material.</p>
+
+        <h2>10. Physical wear, ink bleed, or low-resolution thermal printing</h2>
+        <p>Thermal receipt printers, rubber stamps, and newsprint spread ink slightly, making black squares fatter and white gaps thinner. Over time, scratches on table tents eat through error correction.</p>
+        <p><strong>Fix:</strong> On rough stock or thermal printers, keep the content short (low version), increase physical size by 25–30%, and use Q or H error correction.</p>
+
+        <h2>Quick diagnostic table</h2>
+        <table>
+          <thead>
+            <tr><th>Symptom</th><th>Most likely cause</th><th>First thing to change</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Camera doesn't react at all</td><td>Missing quiet zone, inverted colors, or low contrast</td><td>Restore 4-module white border &amp; black-on-white colors</td></tr>
+            <tr><td>Scans on iPhone, fails on Android (or vice versa)</td><td>Logo slightly too large or borderline contrast</td><td>Shrink logo by 5% or raise EC to H</td></tr>
+            <tr><td>Scans on screen, fails on print</td><td>Too small, blurry upscaled PNG, or glossy glare</td><td>Export SVG, print larger, use matte finish</td></tr>
+            <tr><td>Scans, but shows plain text instead of action</td><td>Missing <code>https://</code> or syntax error in <code>WIFI:</code>/<code>MECARD:</code></td><td>Regenerate with a built-in template</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cta">
+          <p><strong>Check your code before printing:</strong> <a href="/">Open QRCode Maker</a> to get automatic contrast, quiet zone, and logo coverage checks while you design.</p>
+        </div>
+
+        <section class="related">
+          <h3>Related guides</h3>
+          <ul>
+            <li><a href="/guides/qr-code-color-and-contrast/">QR Code Color and Contrast Rules</a></li>
+            <li><a href="/guides/qr-code-quiet-zone/">What Is a QR Code Quiet Zone?</a></li>
+            <li><a href="/guides/qr-code-size-for-print/">How Big Should a QR Code Be? Print Size and Scanning Distance</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+  </body>
+</html>

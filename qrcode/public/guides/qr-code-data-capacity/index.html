@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Much Data Fits in a QR Code? Versions, Modes, and Practical Limits - QRCode Maker</title>
+    <meta name="description" content="Explore QR Code capacity across Versions 1–40, Numeric, Alphanumeric, Byte, and Kanji encoding modes, L/M/Q/H error correction limits, and an interactive live capacity estimator." />
+    <link rel="canonical" href="https://qrcode-make.web.app/guides/qr-code-data-capacity/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How Much Data Fits in a QR Code? Versions, Modes, and Practical Limits",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "author": { "@type": "Organization", "name": "QRCode Maker", "url": "https://qrcode-make.web.app/" },
+        "mainEntityOfPage": "https://qrcode-make.web.app/guides/qr-code-data-capacity/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcode-make.web.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "How Much Data Fits in a QR Code?", "item": "https://qrcode-make.web.app/guides/qr-code-data-capacity/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/guides/">Guides</a></span></nav>
+    <main>
+      <article>
+        <h1>How Much Data Fits in a QR Code? Versions, Modes, and Practical Limits</h1>
+        <p class="updated">Published December 15, 2026</p>
+
+        <p class="lead">At its theoretical ceiling, a single QR code can hold 7,089 digits or nearly 3 KB of text. In practice, cramming anywhere near that much data into a printed square turns it into an unscannable mosaic. Understanding QR versions and encoding modes helps you keep your codes compact, clean, and reliable.</p>
+
+        <h2>Versions 1 through 40: how the grid grows</h2>
+        <p>Every QR code belongs to one of 40 standard sizes called <strong>versions</strong>. Version 1 is a 21 × 21 grid of modules, and each step adds 4 modules per side up to Version 40 at 177 × 177 modules (formula: <code>modules = 21 + (version - 1) × 4</code>).</p>
+        <p>The encoder automatically picks the smallest version that fits both your payload and the redundant data required by your chosen error correction level (L, M, Q, or H).</p>
+
+        <h2>The four encoding modes</h2>
+        <p>Not every character costs the same number of bits. ISO/IEC 18004 defines four modes so common character sets pack much tighter:</p>
+        <table>
+          <thead>
+            <tr><th>Mode</th><th>Character set</th><th>Version 40 max (L / M / Q / H)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Numeric</strong></td><td><code>0–9</code> only (3 digits per 10 bits)</td><td>7,089 / 5,596 / 3,993 / 3,057</td></tr>
+            <tr><td><strong>Alphanumeric</strong></td><td><code>0–9</code>, uppercase <code>A–Z</code>, space, <code>$ % * + - . / :</code></td><td>4,296 / 3,391 / 2,420 / 1,852</td></tr>
+            <tr><td><strong>Byte (UTF-8)</strong></td><td>Lowercase, mixed case, symbols, international text</td><td>2,953 / 2,331 / 1,663 / 1,273 bytes</td></tr>
+            <tr><td><strong>Kanji</strong></td><td>Shift JIS double-byte Japanese characters</td><td>1,817 / 1,435 / 1,024 / 784</td></tr>
+          </tbody>
+        </table>
+        <figure>
+          <img src="/guides/img/qr-code-encoding-modes.svg" width="778" height="342" alt="Three ~30-character QR codes comparing Numeric (version 1), uppercase Alphanumeric (version 2), and lowercase Byte mode (version 3)" loading="lazy" />
+          <figcaption>Roughly 30 characters at level M error correction. Pure digits fit into Version 1 (21×21), an uppercase URL fits into Version 2 (25×25), and a lowercase URL needs Version 3 (29×29).</figcaption>
+        </figure>
+        <p><strong>Note on non-Latin scripts:</strong> In UTF-8 Byte mode, standard ASCII letters take 1 byte each, accented European characters take 2 bytes, and Chinese, Japanese, or Korean characters typically take 3 bytes each. A 30-character Chinese sentence uses ~90 bytes — roughly equivalent to a 90-character English URL.</p>
+
+        <h2>Test your own text or URL</h2>
+        <p>Paste any string below to inspect its detected encoding mode and see the exact QR Version and grid size across L, M, Q, and H error correction:</p>
+
+        <div data-qr-tool="capacity-estimator"></div>
+
+        <h2>Practical limits for real-world printing</h2>
+        <p>Just because a Version 25 code is valid doesn't mean phones will enjoy scanning it on a flyer. As a practical benchmark:</p>
+        <ul>
+          <li><strong>Versions 1–4 (up to ~60 bytes at level M):</strong> The sweet spot for business cards, stickers, and small product labels. Large squares scan almost instantaneously even in poor light.</li>
+          <li><strong>Versions 5–8 (~60–150 bytes at level M):</strong> Good for Wi-Fi credentials, MECARD contacts, and medium URLs on table tents or flyers (print 3.5 cm+ wide).</li>
+          <li><strong>Version 10+ (200+ bytes):</strong> Reserve for large posters, full-page sheets, or clean screen display. Better yet, replace a long tracking URL or full multi-field vCard with a short link on your own domain.</li>
+        </ul>
+
+        <div class="tip"><strong>Quick trick for URLs:</strong> Domain names are case-insensitive, and many static paths are too. If your server accepts uppercase paths (test first!), writing <code>HTTPS://EXAMPLE.COM/MENU</code> activates Alphanumeric mode and shrinks the QR grid without changing the destination.</div>
+
+        <div class="cta">
+          <p><strong>Check print size too:</strong> Pair your version estimate with the <a href="/tools/print-size-calculator/">Print Size &amp; Distance Calculator</a>, or <a href="/">open QRCode Maker</a> to see live Version and module counts as you type.</p>
+        </div>
+
+        <section class="related">
+          <h3>Related guides</h3>
+          <ul>
+            <li><a href="/guides/qr-code-size-for-print/">How Big Should a QR Code Be? Print Size and Scanning Distance</a></li>
+            <li><a href="/guides/mecard-vs-vcard-qr-codes/">MECARD vs. vCard QR Codes for Business Cards</a></li>
+            <li><a href="/guides/qr-code-logo-error-correction/">How to Add a Logo to a QR Code Without Breaking It</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+    <script src="/tools/qr-tools.js" defer></script>
+  </body>
+</html>

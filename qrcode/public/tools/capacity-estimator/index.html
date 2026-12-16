@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR Code Capacity &amp; Version Estimator - QRCode Maker</title>
+    <meta name="description" content="Paste any URL or text to see its exact QR Code encoding mode (Numeric, Alphanumeric, or Byte), Version (1–40), grid dimensions, and capacity across L, M, Q, and H error correction." />
+    <link rel="canonical" href="https://qrcode-make.web.app/tools/capacity-estimator/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "QR Code Capacity & Version Estimator",
+        "url": "https://qrcode-make.web.app/tools/capacity-estimator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "QRCode Maker", "item": "https://qrcode-make.web.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://qrcode-make.web.app/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Capacity & Version Estimator", "item": "https://qrcode-make.web.app/tools/capacity-estimator/" }
+        ]
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0553186380244641"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <nav class="site-nav"><a href="/">QRCode Maker</a> <span class="breadcrumb">/ <a href="/tools/">Calculators</a></span></nav>
+    <main>
+      <article>
+        <h1>QR Code Capacity &amp; Version Estimator</h1>
+        <p class="lead">Compare how your URL, contact card, or text translates into QR Code Versions (1–40) and grid density across all four error correction levels — so you can keep printed codes clean and fast to scan.</p>
+
+        <div data-qr-tool="capacity-estimator"></div>
+
+        <h2>Why encoding mode changes QR code density</h2>
+        <p>Under the ISO/IEC 18004 standard, a QR code chooses the most compact encoding mode that fits every character in your string:</p>
+        <table>
+          <thead>
+            <tr><th>Mode</th><th>Allowed characters</th><th>Max at Version 40 (Level L)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Numeric</strong></td><td>Digits <code>0–9</code> only</td><td>7,089 characters</td></tr>
+            <tr><td><strong>Alphanumeric</strong></td><td><code>0–9</code>, uppercase <code>A–Z</code>, space, and <code>$ % * + - . / :</code></td><td>4,296 characters</td></tr>
+            <tr><td><strong>Byte (UTF-8)</strong></td><td>Lowercase letters, mixed case, symbols, and non-Latin text (1–4 bytes per character)</td><td>2,953 bytes</td></tr>
+          </tbody>
+        </table>
+        <p>Because most URLs contain lowercase letters, they use <strong>Byte mode</strong>. If a domain and path are case-insensitive, writing <code>HTTPS://EXAMPLE.COM/MENU</code> in uppercase switches the encoder to Alphanumeric mode and often drops the QR code by one or two versions — producing noticeably larger, easier-to-scan squares at the exact same print size.</p>
+
+        <h2>Practical version limits for print</h2>
+        <p>Although QR codes technically go up to Version 40 (177 × 177 modules), real-world phone cameras scan Versions <strong>1 through 6</strong> (21×21 to 41×41) almost instantaneously. Above Version 10, every extra tracking parameter or contact field forces you to print larger or risk slow focusing in dim lighting.</p>
+
+        <section class="related">
+          <h3>Related tools &amp; guides</h3>
+          <ul>
+            <li><a href="/tools/print-size-calculator/">Print Size &amp; Scanning Distance Calculator</a></li>
+            <li><a href="/guides/qr-code-size-for-print/">Guide: Print size and why data density matters</a></li>
+            <li><a href="/guides/qr-code-logo-error-correction/">Guide: Error correction levels (L, M, Q, H) and logos</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><a href="/">QRCode Maker</a> · <a href="/tools/">Calculators</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+    </footer>
+    <script src="/tools/qr-tools.js" defer></script>
+  </body>
+</html>
