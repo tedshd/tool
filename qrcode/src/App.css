@@ -347,6 +347,67 @@ body {
   color: #1f2937;
 }
 
+.picker-loading {
+  position: relative;
+  z-index: 31;
+  min-width: 200px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Static prerender workspace shell (prevents CLS before React mounts) */
+.workspace-prerender .prerender-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workspace-prerender .prerender-panel-1 {
+  min-height: 224px;
+}
+
+.workspace-prerender .prerender-panel-2 {
+  min-height: 332px;
+}
+
+.workspace-prerender .prerender-panel-3 {
+  min-height: 112px;
+}
+
+.workspace-prerender .prerender-preview {
+  min-height: 610px;
+}
+
+.prerender-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.prerender-bar {
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+.prerender-bar-lg {
+  height: 92px;
+}
+
+.prerender-qr-box {
+  height: 260px;
+  border-radius: 10px;
+  background: #0d1018;
+  border: 1px solid var(--border-subtle);
+}
+
 /* Logo section */
 .logo-actions {
   display: flex;
@@ -602,12 +663,22 @@ body {
   color: var(--text-secondary);
 }
 
-/* Scenario Best Practices & Dedicated Generators */
+/* How-To, Scenario Best Practices & Dedicated Generators */
+.howto-section,
 .tips-section,
 .dedicated-section {
   max-width: 1120px;
   margin: 40px auto 0;
   padding: 0 20px;
+}
+
+.howto-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .tips-grid {
@@ -789,6 +860,7 @@ body {
   }
 
   .highlights,
+  .howto-grid,
   .dedicated-grid {
     grid-template-columns: 1fr;
   }
@@ -810,6 +882,7 @@ body {
 
   .workspace,
   .highlights,
+  .howto-section,
   .tips-section,
   .dedicated-section,
   .guides,

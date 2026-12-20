@@ -65,6 +65,33 @@ function buildTopbarHtml(isHome) {
   ].join('');
 }
 
+function buildWorkspaceShellHtml() {
+  return [
+    '<main class="workspace workspace-prerender" aria-hidden="true">',
+    '<div class="workspace-controls">',
+    '<section class="panel prerender-panel prerender-panel-1">',
+    `<div class="panel-header"><span class="step-badge">1</span><p class="prerender-title">${esc(t.section_content)}</p></div>`,
+    '<div class="prerender-bar"></div><div class="prerender-bar prerender-bar-lg"></div>',
+    '</section>',
+    '<section class="panel prerender-panel prerender-panel-2">',
+    `<div class="panel-header"><span class="step-badge">2</span><p class="prerender-title">${esc(t.qrcode_setting_title)}</p></div>`,
+    '<div class="prerender-bar"></div><div class="prerender-bar"></div><div class="prerender-bar"></div>',
+    '</section>',
+    '<section class="panel prerender-panel prerender-panel-3">',
+    `<div class="panel-header"><span class="step-badge">3</span><p class="prerender-title">${esc(t.add_icon_title)}</p></div>`,
+    '<div class="prerender-bar"></div>',
+    '</section>',
+    '</div>',
+    '<aside class="workspace-preview">',
+    '<div class="panel preview-panel prerender-panel prerender-preview">',
+    `<div class="preview-header"><p class="prerender-title">${esc(t.preview_title)}</p></div>`,
+    '<div class="prerender-qr-box"></div><div class="prerender-bar"></div><div class="prerender-bar"></div>',
+    '</div>',
+    '</aside>',
+    '</main>',
+  ].join('');
+}
+
 function buildFaqData(prefix, count) {
   const faqItemsHtml = [];
   const faqEntities = [];
@@ -92,7 +119,11 @@ function buildFaqData(prefix, count) {
 }
 
 function renderHome(templateHtml) {
-  const { faqItemsHtml, faqSchema } = buildFaqData('', 6);
+  const { faqItemsHtml, faqSchema } = buildFaqData('', 8);
+  const howToItemsHtml = [1, 2, 3].map(
+    (num) =>
+      `<li class="tip-card"><span class="step-badge">${num}</span><div><h3>${esc(t[`howto_step${num}_title`])}</h3><p>${esc(t[`howto_step${num}_desc`])}</p></div></li>`
+  );
   const markup = [
     '<div class="App">',
     buildTopbarHtml(true),
@@ -101,10 +132,17 @@ function renderHome(templateHtml) {
     `<p class="hero-subtitle">${esc(t.desc)}</p>`,
     `<p class="about-desc">${esc(t.about_desc)}</p>`,
     '</header>',
+    buildWorkspaceShellHtml(),
     '<section class="highlights">',
     `<div class="highlight-card"><h3>${esc(t.highlight_1_title)}</h3><p>${esc(t.highlight_1_desc)}</p></div>`,
     `<div class="highlight-card"><h3>${esc(t.highlight_2_title)}</h3><p>${esc(t.highlight_2_desc)}</p></div>`,
     `<div class="highlight-card"><h3>${esc(t.highlight_3_title)}</h3><p>${esc(t.highlight_3_desc)}</p></div>`,
+    '</section>',
+    '<section class="howto-section">',
+    `<div class="section-head"><h2>${esc(t.howto_title)}</h2></div>`,
+    '<ol class="howto-grid">',
+    ...howToItemsHtml,
+    '</ol>',
     '</section>',
     '<section class="dedicated-section">',
     `<div class="section-head"><h2>${esc(t.dedicated_generators_title)}</h2><a href="/tools/" class="section-link">${esc(t.dedicated_generators_view_tools)} →</a></div>`,
@@ -201,6 +239,7 @@ function renderLandingPage(templateHtml, page) {
     `<p class="hero-subtitle">${esc(t[`${p}_desc`])}</p>`,
     `<p class="about-desc">${esc(t[`${p}_about`])}</p>`,
     '</header>',
+    buildWorkspaceShellHtml(),
     '<section class="highlights">',
     `<div class="highlight-card"><h3>${esc(t[`${p}_h1_title`])}</h3><p>${esc(t[`${p}_h1_desc`])}</p></div>`,
     `<div class="highlight-card"><h3>${esc(t[`${p}_h2_title`])}</h3><p>${esc(t[`${p}_h2_desc`])}</p></div>`,

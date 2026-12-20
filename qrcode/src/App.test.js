@@ -36,9 +36,23 @@ beforeAll(() => {
   }
 });
 
-test('renders QRCode Maker hero, navigation, tabs, and export buttons', () => {
+test('renders QRCode Maker hero, navigation, tabs, how-to steps, FAQ, and export buttons', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { level: 1, name: /Free QR Code Generator/i })).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { level: 1, name: /Free Online QR Code Generator/i })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { level: 2, name: /How to Create a Free QR Code Online/i })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { level: 3, name: /Do free QR codes created here expire\?/i })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', {
+      level: 3,
+      name: /Can I use these QR codes for commercial print and business use\?/i,
+    })
+  ).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: /Main navigation/i })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /Download PNG/i })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /Download SVG/i })).toBeInTheDocument();

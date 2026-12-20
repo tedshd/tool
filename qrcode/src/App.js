@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { SketchPicker } from 'react-color';
+import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react';
 import {
   UploadOutlined,
   DownloadOutlined,
@@ -54,6 +53,9 @@ import {
 
 const { Title } = Typography;
 const { TextArea } = Input;
+const LazySketchPicker = lazy(() =>
+  import('react-color').then((mod) => ({ default: mod.SketchPicker }))
+);
 
 const DEFAULT_FG = {
   hex: '#000000',
@@ -833,7 +835,15 @@ function App({ initialPath } = {}) {
       }))
     : [];
 
-  const faqCount = landingPage ? landingPage.faqCount || 6 : 6;
+  const howToSteps = landingPage
+    ? []
+    : [1, 2, 3].map((num) => ({
+        num,
+        title: t(`howto_step${num}_title`),
+        desc: t(`howto_step${num}_desc`),
+      }));
+
+  const faqCount = landingPage ? landingPage.faqCount || 6 : 8;
   const faqHeading = lpPrefix ? t(`${lpPrefix}_faq_title`) : t('faq_title');
   const faqItems = Array.from({ length: faqCount }, (_, idx) => {
     const n = idx + 1;
@@ -1024,11 +1034,13 @@ function App({ initialPath } = {}) {
                           className="picker-cover"
                           onClick={() => setOpenPicker(null)}
                         />
-                        <SketchPicker
-                          disableAlpha
-                          color={fgColor.hex}
-                          onChange={(c) => setFgColor(c)}
-                        />
+                        <Suspense fallback={<div className="picker-loading">Loading…</div>}>
+                          <LazySketchPicker
+                            disableAlpha
+                            color={fgColor.hex}
+                            onChange={(c) => setFgColor(c)}
+                          />
+                        </Suspense>
                       </div>
                     )}
                   </div>
@@ -1053,11 +1065,13 @@ function App({ initialPath } = {}) {
                           className="picker-cover"
                           onClick={() => setOpenPicker(null)}
                         />
-                        <SketchPicker
-                          disableAlpha
-                          color={bgColor.hex}
-                          onChange={(c) => setBgColor(c)}
-                        />
+                        <Suspense fallback={<div className="picker-loading">Loading…</div>}>
+                          <LazySketchPicker
+                            disableAlpha
+                            color={bgColor.hex}
+                            onChange={(c) => setBgColor(c)}
+                          />
+                        </Suspense>
                       </div>
                     )}
                   </div>
@@ -1304,6 +1318,26 @@ function App({ initialPath } = {}) {
             </div>
           ))}
         </section>
+
+        {/* How-To Steps (Homepage) */}
+        {howToSteps.length > 0 && (
+          <section className="howto-section">
+            <div className="section-head">
+              <Title level={2}>{t('howto_title')}</Title>
+            </div>
+            <ol className="howto-grid">
+              {howToSteps.map((step) => (
+                <li className="tip-card" key={step.num}>
+                  <span className="step-badge">{step.num}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         {/* Scenario Best Practices (Dedicated Landing Pages) */}
         {tipItems.length > 0 && (
