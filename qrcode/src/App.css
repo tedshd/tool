@@ -96,6 +96,21 @@ body {
   text-align: center;
 }
 
+.hero-breadcrumb {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.hero-breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.hero-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
 .hero h1 {
   margin: 0;
   font-size: clamp(26px, 4vw, 36px);
@@ -218,9 +233,14 @@ body {
   letter-spacing: 0.04em;
 }
 
+.contact-format-row {
+  margin-bottom: 14px;
+}
+
 .encoded-preview code {
   color: #d8b4fe;
   word-break: break-all;
+  white-space: pre-wrap;
 }
 
 /* Settings */
@@ -582,6 +602,50 @@ body {
   color: var(--text-secondary);
 }
 
+/* Scenario Best Practices & Dedicated Generators */
+.tips-section,
+.dedicated-section {
+  max-width: 1120px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tip-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.tip-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tip-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.dedicated-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
 /* Guides */
 .guides {
   max-width: 1120px;
@@ -724,7 +788,8 @@ body {
     position: static;
   }
 
-  .highlights {
+  .highlights,
+  .dedicated-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -733,6 +798,7 @@ body {
   .form-grid-2,
   .setting-grid-2,
   .color-row,
+  .tips-grid,
   .guide-grid,
   .faq-list {
     grid-template-columns: 1fr;
@@ -744,6 +810,8 @@ body {
 
   .workspace,
   .highlights,
+  .tips-section,
+  .dedicated-section,
   .guides,
   .faq {
     padding-left: 16px;

@@ -5,7 +5,9 @@ import {
   analyzeScanability,
   computeLogoRect,
   buildExportSvg,
+  getLandingPageByPath,
 } from './qrHelpers';
+import landingPages from '../landingPages.json';
 
 describe('buildQrPayload', () => {
   test('builds plain text/URL payload', () => {
@@ -48,6 +50,32 @@ describe('buildQrPayload', () => {
     ).toBe('MECARD:N:Doe,Jane;TEL:+12025550100;EMAIL:jane@example.com;ORG:Acme;URL:https://example.com;;');
 
     expect(buildQrPayload('contact', {})).toBe('');
+  });
+
+  test('builds vCard 3.0 contact payload with escaping and optional fields', () => {
+    const vcard = buildQrPayload('contact', {
+      contactFormat: 'vcard',
+      contactFirstName: 'Jane',
+      contactLastName: 'Doe',
+      contactPhone: '+12025550100',
+      contactEmail: 'jane@example.com',
+      contactOrg: 'Acme; Studio, Inc.',
+      contactTitle: 'Lead Designer',
+      contactUrl: 'https://example.com',
+      contactAddress: '123 Main St, Taipei',
+    });
+    expect(vcard).toContain('BEGIN:VCARD\nVERSION:3.0');
+    expect(vcard).toContain('N:Doe;Jane;;;');
+    expect(vcard).toContain('FN:Jane Doe');
+    expect(vcard).toContain('ORG:Acme\\; Studio\\, Inc.');
+    expect(vcard).toContain('TITLE:Lead Designer');
+    expect(vcard).toContain('TEL;TYPE=CELL:+12025550100');
+    expect(vcard).toContain('EMAIL:jane@example.com');
+    expect(vcard).toContain('URL:https://example.com');
+    expect(vcard).toContain('ADR;TYPE=WORK:;;123 Main St\\, Taipei;;;;');
+    expect(vcard.endsWith('END:VCARD')).toBe(true);
+
+    expect(buildQrPayload('contact', { contactFormat: 'vcard' })).toBe('');
   });
 
   test('builds email, phone, and SMS payloads', () => {
@@ -135,5 +163,21 @@ describe('logo geometry and SVG export', () => {
     expect(out).toContain('width="400" height="400"');
     expect(out).toContain('<rect ');
     expect(out).toContain('<image href="data:image/png;base64,AAAA"');
+  });
+});
+
+describe('landing page route matching', () => {
+  test('matches dedicated landing page paths with or without trailing slash', () => {
+    expect(getLandingPageByPath('/wifi-qr-code-generator/', landingPages)?.slug).toBe(
+      'wifi-qr-code-generator'
+    );
+    expect(getLandingPageByPath('/vcard-qr-code-generator', landingPages)?.slug).toBe(
+      'vcard-qr-code-generator'
+    );
+    expect(getLandingPageByPath('/svg-qr-code-generator/index.html', landingPages)?.slug).toBe(
+      'svg-qr-code-generator'
+    );
+    expect(getLandingPageByPath('/', landingPages)).toBeNull();
+    expect(getLandingPageByPath('/unknown/', landingPages)).toBeNull();
   });
 });

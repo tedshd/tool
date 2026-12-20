@@ -20,6 +20,27 @@ function escapeMecardField(value) {
   return String(value || '').replace(/([\\;"])/g, '\\$1');
 }
 
+function escapeVcardField(value) {
+  return String(value || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\r?\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
+
+/**
+ * Resolve a dedicated tool landing page config from a URL pathname.
+ */
+export function getLandingPageByPath(pathname, pages) {
+  if (!pathname || !Array.isArray(pages)) return null;
+  const normalized = String(pathname)
+    .replace(/\/index\.html$/i, '')
+    .replace(/^\/+|\/+$/g, '')
+    .toLowerCase();
+  if (!normalized) return null;
+  return pages.find((p) => p.slug === normalized) || null;
+}
+
 /**
  * Build an encoded QR string from structured input fields.
  * Returns an empty string when required fields are empty.
@@ -40,12 +61,37 @@ export function buildQrPayload(mode, fields) {
     }
 
     case 'contact': {
+      const format = fields.contactFormat === 'vcard' ? 'vcard' : 'mecard';
       const first = (fields.contactFirstName || '').trim();
       const last = (fields.contactLastName || '').trim();
       const phone = (fields.contactPhone || '').trim();
       const email = (fields.contactEmail || '').trim();
       const org = (fields.contactOrg || '').trim();
+      const title = (fields.contactTitle || '').trim();
       const url = (fields.contactUrl || '').trim();
+      const address = (fields.contactAddress || '').trim();
+
+      if (format === 'vcard') {
+        if (!first && !last && !phone && !email && !org && !title && !url && !address) {
+          return '';
+        }
+        const fullName = [first, last].filter(Boolean).join(' ') || org || email || phone;
+        const lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+        if (last || first) {
+          lines.push(`N:${escapeVcardField(last)};${escapeVcardField(first)};;;`);
+        }
+        if (fullName) {
+          lines.push(`FN:${escapeVcardField(fullName)}`);
+        }
+        if (org) lines.push(`ORG:${escapeVcardField(org)}`);
+        if (title) lines.push(`TITLE:${escapeVcardField(title)}`);
+        if (phone) lines.push(`TEL;TYPE=CELL:${escapeVcardField(phone)}`);
+        if (email) lines.push(`EMAIL:${escapeVcardField(email)}`);
+        if (url) lines.push(`URL:${url}`);
+        if (address) lines.push(`ADR;TYPE=WORK:;;${escapeVcardField(address)};;;;`);
+        lines.push('END:VCARD');
+        return lines.join('\n');
+      }
 
       if (!first && !last && !phone && !email && !org && !url) {
         return '';

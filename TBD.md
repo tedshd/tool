@@ -86,20 +86,20 @@
 
 > 針對高搜尋量的細分需求，建立獨立靜態入口頁或路由（預設選好對應模板＋該場景專屬說明與 FAQ）：
 
-- [ ] `/wifi-qr-code-generator/` — Wi-Fi QR Code 專用產生頁
-- [ ] `/vcard-qr-code-generator/` — 名片聯絡人 QR Code 專用產生頁
-- [ ] `/svg-qr-code-generator/` — 印刷用 SVG QR Code 專用產生頁
+- [x] `/wifi-qr-code-generator/` — Wi-Fi QR Code 專用產生頁（預設 Wi-Fi 模板、特殊字元自動跳脫、專屬安全建議與 6 題 FAQ、預渲染 HTML + `WebApplication`/`BreadcrumbList`/`FAQPage` JSON-LD）
+- [x] `/vcard-qr-code-generator/` — 名片聯絡人 QR Code 專用產生頁（預設聯絡人模板＋新增 vCard 3.0 / MECARD 格式切換與職稱／地址欄位、專屬設計建議與 6 題 FAQ、預渲染 HTML + JSON-LD）
+- [x] `/svg-qr-code-generator/` — 印刷用 SVG QR Code 專用產生頁（主按鈕優先匯出 SVG、預設 512px、印刷 100% K 與靜區工作流程清單＋6 題 FAQ、預渲染 HTML + JSON-LD）
 
 ---
 
 ## 四、每次發布新內容的同步檢查清單
 
-- [ ] 新增文章 HTML（含 `canonical`、`meta description`、`Article` JSON-LD、`BreadcrumbList` JSON-LD、`AdSense` script、完整 footer 含 `Terms`）
-- [ ] 若為原創圖解，透過 `qrcode/scripts/generate-guide-figures.js` 產生 SVG 並放進 `qrcode/public/guides/img/`
-- [ ] 更新 `qrcode/public/guides/index.html` 列表與相關文章的 `Related guides` 區塊
-- [ ] 若要在首頁曝光，同步更新 `qrcode/src/guides.json`、`qrcode/src/locales/en.json`、`qrcode/src/locales/zh-TW.json`
-- [ ] 更新 `qrcode/public/sitemap.xml`（加入新 URL 與最新 `lastmod`）與 `qrcode/public/llms.txt`
-- [ ] 執行 `cd qrcode && CI=true npm test && npm run build` 並部署 `firebase deploy --only hosting:qrcode`
+- [x] 新增頁面／文章 HTML（含 `canonical`、`meta description`、`WebApplication`/`Article` JSON-LD、`BreadcrumbList` JSON-LD、`FAQPage` JSON-LD、`AdSense` script、完整 footer 含 `Terms`）
+- [x] 若為原創圖解，透過 `qrcode/scripts/generate-guide-figures.js` 產生 SVG 並放進 `qrcode/public/guides/img/`（本次為工具落地頁，無需新增圖解；既有 12 篇指南圖解已就緒）
+- [x] 更新 `qrcode/public/guides/index.html`、`qrcode/public/tools/index.html` 與相關指南（Wi-Fi / MECARD vs. vCard / SVG vs. PNG）的交叉內連與 CTA
+- [x] 同步更新首頁曝光 `qrcode/src/guides.json`、`qrcode/src/landingPages.json`、`qrcode/src/locales/en.json`、`qrcode/src/locales/zh-TW.json`
+- [x] 更新 `qrcode/public/sitemap.xml`（加入 3 個新 URL 與 `2026-12-20` `lastmod`，共 26 頁全部驗證存在於 `build/`）與 `qrcode/public/llms.txt`
+- [x] 執行 `cd qrcode && CI=true npm test && npm run build`（✅ 24/24 測試與 build/prerender 已通過）並推送至 `master` 由 GitHub Actions（`firebase-hosting-merge.yml`）自動部署至 Firebase Hosting
 - [ ] 到 Google Search Console 提交 `sitemap.xml` 並手動要求索引新頁面
 
 ---

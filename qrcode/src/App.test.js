@@ -54,3 +54,39 @@ test('switches to Wi-Fi tab and updates encoded payload preview', () => {
   });
   expect(screen.getByText(/WIFI:T:WPA;S:OfficeGuest;P:;;/)).toBeInTheDocument();
 });
+
+test('renders dedicated Wi-Fi landing page with Wi-Fi tab pre-selected', () => {
+  render(<App initialPath="/wifi-qr-code-generator/" />);
+  expect(
+    screen.getByRole('heading', { level: 1, name: /Free Wi-Fi QR Code Generator/i })
+  ).toBeInTheDocument();
+  expect(screen.getByPlaceholderText('CafeGuest')).toBeInTheDocument();
+  expect(screen.getByDisplayValue('wifi-qrcode')).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { level: 2, name: /Wi-Fi QR Code FAQ/i })
+  ).toBeInTheDocument();
+});
+
+test('renders dedicated vCard landing page with vCard 3.0 format pre-selected', () => {
+  render(<App initialPath="/vcard-qr-code-generator/" />);
+  expect(
+    screen.getByRole('heading', { level: 1, name: /Free vCard & Business Card QR Code Generator/i })
+  ).toBeInTheDocument();
+  expect(screen.getByDisplayValue('vcard-qrcode')).toBeInTheDocument();
+  fireEvent.change(screen.getByPlaceholderText('Jane'), { target: { value: 'Jane' } });
+  fireEvent.change(screen.getByPlaceholderText('Product Designer'), {
+    target: { value: 'Staff Engineer' },
+  });
+  expect(screen.getByText(/VERSION:3\.0/)).toBeInTheDocument();
+  expect(screen.getByText(/TITLE:Staff Engineer/)).toBeInTheDocument();
+});
+
+test('renders dedicated SVG landing page with SVG as primary download action', () => {
+  render(<App initialPath="/svg-qr-code-generator/" />);
+  expect(
+    screen.getByRole('heading', { level: 1, name: /Free SVG QR Code Generator for Print/i })
+  ).toBeInTheDocument();
+  expect(screen.getByDisplayValue('print-qrcode')).toBeInTheDocument();
+  const svgBtn = screen.getByRole('button', { name: /Download SVG/i });
+  expect(svgBtn.className).toContain('ant-btn-primary');
+});

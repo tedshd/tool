@@ -1,10 +1,16 @@
 # QRCode Maker
 
-> Free, open-source online QR code generator by Top9Lab (https://top9lab.tedshd.io/). Create static QR codes for URLs, plain text, Wi-Fi, MECARD contacts, email, phone, and SMS with custom error correction (L/M/Q/H), quiet zone margin, center logos, live scanability diagnostics, and PNG/SVG export. Everything runs locally in your browser; nothing is uploaded to a server.
+> Free, open-source online QR code generator by Top9Lab (https://top9lab.tedshd.io/). Create static QR codes for URLs, plain text, Wi-Fi, vCard 3.0 & MECARD contacts, email, phone, and SMS with custom error correction (L/M/Q/H), quiet zone margin, center logos, live scanability diagnostics, and PNG/SVG export. Everything runs locally in your browser; nothing is uploaded to a server.
 
 ## Tool
 
 - [QRCode Maker](https://qrcode-make.web.app/): The QR code generator (URL/Text, Wi-Fi, Contact, Email, Phone, SMS templates; L/M/Q/H error correction; quiet zone margin; center logo with optional background padding; real-time contrast and scanability checks; PNG, SVG, and clipboard export)
+
+## Dedicated Generators
+
+- [Wi-Fi QR Code Generator](https://qrcode-make.web.app/wifi-qr-code-generator/): Pre-selected Wi-Fi template (WPA/WPA2/WPA3, WEP, Open, hidden SSID) with automatic special-character escaping, guest network security guidance, and PNG/SVG export
+- [vCard & Business Card QR Code Generator](https://qrcode-make.web.app/vcard-qr-code-generator/): Offline contact QR code generator supporting both vCard 3.0 (with job title and work address) and compact MECARD formats with live grid density diagnostics
+- [SVG Print QR Code Generator](https://qrcode-make.web.app/svg-qr-code-generator/): Vector SVG-first QR code workflow for Illustrator, Figma, InDesign, Canva, CMYK pure black printing, and large-format signage
 
 ## Calculators & Checkers
 

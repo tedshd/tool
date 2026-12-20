@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "wifi-qr-code-generator",
+    "path": "/wifi-qr-code-generator/",
+    "defaultMode": "wifi",
+    "defaultContactFormat": "mecard",
+    "primaryExport": "png",
+    "defaultSize": 320,
+    "defaultFileName": "wifi-qrcode",
+    "i18nPrefix": "lp_wifi",
+    "title": "Wi-Fi QR Code Generator (Free, Private, Print-Ready) - QRCode Maker",
+    "metaDescription": "Create a free Wi-Fi QR code so iPhone and Android guests can connect in one scan. Supports WPA/WPA2/WPA3, WEP, open and hidden networks, automatic special-character escaping, and PNG/SVG export — 100% in your browser.",
+    "ogTitle": "Free Wi-Fi QR Code Generator - QRCode Maker",
+    "ogDescription": "Generate static Wi-Fi QR codes locally in your browser with automatic special-character escaping, scanability checks, and sharp PNG/SVG export.",
+    "appName": "Wi-Fi QR Code Generator",
+    "breadcrumbName": "Wi-Fi QR Code Generator",
+    "faqCount": 6,
+    "tipCount": 4,
+    "relatedGuides": [
+      { "slug": "wifi-qr-code-guide", "key": "guide_wifi" },
+      { "slug": "why-qr-code-wont-scan", "key": "guide_wont_scan" },
+      { "slug": "qr-code-security-and-phishing", "key": "guide_security" },
+      { "slug": "qr-code-size-for-print", "key": "guide_size" }
+    ],
+    "relatedTools": [
+      { "href": "/tools/wifi-string-checker/", "key": "tool_wifi_checker" },
+      { "href": "/tools/print-size-calculator/", "key": "tool_print_calc" }
+    ]
+  },
+  {
+    "slug": "vcard-qr-code-generator",
+    "path": "/vcard-qr-code-generator/",
+    "defaultMode": "contact",
+    "defaultContactFormat": "vcard",
+    "primaryExport": "png",
+    "defaultSize": 320,
+    "defaultFileName": "vcard-qrcode",
+    "i18nPrefix": "lp_vcard",
+    "title": "vCard & Business Card QR Code Generator (vCard 3.0 / MECARD) - QRCode Maker",
+    "metaDescription": "Generate a free static vCard 3.0 or compact MECARD contact QR code for business cards. Encodes name, job title, company, phone, email, website, and address locally in your browser with SVG and PNG export.",
+    "ogTitle": "Free vCard & Contact QR Code Generator - QRCode Maker",
+    "ogDescription": "Create offline business card QR codes in vCard 3.0 or compact MECARD format with live density diagnostics and crisp SVG/PNG export.",
+    "appName": "vCard & Business Card QR Code Generator",
+    "breadcrumbName": "vCard QR Code Generator",
+    "faqCount": 6,
+    "tipCount": 4,
+    "relatedGuides": [
+      { "slug": "mecard-vs-vcard-qr-codes", "key": "guide_mecard_vcard" },
+      { "slug": "where-to-use-qr-codes", "key": "guide_uses" },
+      { "slug": "qr-code-size-for-print", "key": "guide_size" },
+      { "slug": "qr-code-data-capacity", "key": "guide_capacity" }
+    ],
+    "relatedTools": [
+      { "href": "/tools/capacity-estimator/", "key": "tool_capacity_est" },
+      { "href": "/tools/print-size-calculator/", "key": "tool_print_calc" }
+    ]
+  },
+  {
+    "slug": "svg-qr-code-generator",
+    "path": "/svg-qr-code-generator/",
+    "defaultMode": "text",
+    "defaultContactFormat": "mecard",
+    "primaryExport": "svg",
+    "defaultSize": 512,
+    "defaultFileName": "print-qrcode",
+    "i18nPrefix": "lp_svg",
+    "title": "SVG QR Code Generator for Print & Vector Design (Free) - QRCode Maker",
+    "metaDescription": "Create razor-sharp vector SVG QR codes for Illustrator, Figma, InDesign, Canva, and commercial printing. Adjust error correction (L/M/Q/H), 4-module quiet zone, brand contrast, and center logos locally in your browser.",
+    "ogTitle": "Free Vector SVG QR Code Generator - QRCode Maker",
+    "ogDescription": "Download infinitely scalable SVG QR codes for posters, packaging, and business cards — with quiet zone control, WCAG contrast checks, and zero sign-up.",
+    "appName": "SVG QR Code Generator",
+    "breadcrumbName": "SVG QR Code Generator",
+    "faqCount": 6,
+    "tipCount": 4,
+    "relatedGuides": [
+      { "slug": "svg-vs-png-qr-codes", "key": "guide_svg_png" },
+      { "slug": "qr-code-quiet-zone", "key": "guide_quiet_zone" },
+      { "slug": "qr-code-color-and-contrast", "key": "guide_contrast" },
+      { "slug": "qr-code-logo-error-correction", "key": "guide_logo" }
+    ],
+    "relatedTools": [
+      { "href": "/tools/print-size-calculator/", "key": "tool_print_calc" },
+      { "href": "/tools/contrast-checker/", "key": "tool_contrast_checker" }
+    ]
+  }
+]

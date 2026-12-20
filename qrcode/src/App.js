@@ -41,6 +41,7 @@ import QRCode from 'qrcode';
 import 'antd/dist/reset.css';
 import './App.css';
 import guides from './guides.json';
+import landingPages from './landingPages.json';
 import {
   SAMPLE_QR_TEXT,
   EC_LEVELS,
@@ -48,6 +49,7 @@ import {
   analyzeScanability,
   computeLogoRect,
   buildExportSvg,
+  getLandingPageByPath,
 } from './utils/qrHelpers';
 
 const { Title } = Typography;
@@ -124,32 +126,59 @@ function parseHexParam(raw, fallback) {
   };
 }
 
-function readInitialQueryPresets() {
-  if (typeof window === 'undefined' || !window.location?.search) return {};
+function readInitialQueryPresets(landingPage) {
+  const defaultMode = landingPage?.defaultMode || 'text';
+  const defaultContactFormat = landingPage?.defaultContactFormat || 'mecard';
+  const defaultSize = landingPage?.defaultSize || 320;
+  const defaultFileName = landingPage?.defaultFileName || 'qrcode';
+
+  if (typeof window === 'undefined' || !window.location?.search) {
+    return {
+      mode: defaultMode,
+      contactFormat: defaultContactFormat,
+      size: defaultSize,
+      fileName: defaultFileName,
+    };
+  }
   const q = new URLSearchParams(window.location.search);
   const modeParam = q.get('mode');
+  const formatParam = (q.get('format') || '').toLowerCase();
   const ecParam = (q.get('ec') || '').toUpperCase();
   const sizeNum = Number(q.get('size'));
   const marginNum = q.has('margin') ? Number(q.get('margin')) : NaN;
   const encParam = q.get('enc');
 
   return {
-    mode: VALID_MODES.includes(modeParam) ? modeParam : 'text',
+    mode: VALID_MODES.includes(modeParam) ? modeParam : defaultMode,
+    contactFormat: ['mecard', 'vcard'].includes(formatParam)
+      ? formatParam
+      : defaultContactFormat,
     text: q.get('text') || '',
     wifiSsid: q.get('ssid') || '',
     wifiEncryption: ['WPA', 'WEP', 'nopass'].includes(encParam) ? encParam : 'WPA',
     wifiHidden: q.get('hidden') === '1' || q.get('hidden') === 'true',
     ec: VALID_EC.includes(ecParam) ? ecParam : 'M',
-    size: Number.isFinite(sizeNum) && sizeNum >= 64 && sizeNum <= 1024 ? sizeNum : 320,
+    size: Number.isFinite(sizeNum) && sizeNum >= 64 && sizeNum <= 1024 ? sizeNum : defaultSize,
     margin: Number.isFinite(marginNum) && marginNum >= 0 && marginNum <= 8 ? marginNum : 4,
     fg: parseHexParam(q.get('fg'), DEFAULT_FG),
     bg: parseHexParam(q.get('bg'), DEFAULT_BG),
+    fileName: defaultFileName,
   };
 }
 
-function App() {
+function App({ initialPath } = {}) {
   const { t, i18n } = useTranslation();
-  const initial = useMemo(() => readInitialQueryPresets(), []);
+  const activePathname =
+    initialPath !== undefined
+      ? initialPath
+      : typeof window !== 'undefined'
+        ? window.location.pathname
+        : '/';
+  const landingPage = useMemo(
+    () => getLandingPageByPath(activePathname, landingPages),
+    [activePathname]
+  );
+  const initial = useMemo(() => readInitialQueryPresets(landingPage), [landingPage]);
 
   // Content mode and structured fields
   const [mode, setMode] = useState(initial.mode || 'text');
@@ -159,12 +188,15 @@ function App() {
     wifiPassword: '',
     wifiEncryption: initial.wifiEncryption || 'WPA',
     wifiHidden: Boolean(initial.wifiHidden),
+    contactFormat: initial.contactFormat || 'mecard',
     contactFirstName: '',
     contactLastName: '',
     contactPhone: '',
     contactEmail: '',
     contactOrg: '',
+    contactTitle: '',
     contactUrl: '',
+    contactAddress: '',
     emailTo: '',
     emailSubject: '',
     emailBody: '',
@@ -188,7 +220,7 @@ function App() {
   const [logoPadding, setLogoPadding] = useState(true);
 
   // Export settings
-  const [fileName, setFileName] = useState('qrcode');
+  const [fileName, setFileName] = useState(initial.fileName || 'qrcode');
 
   // Rendered QR metadata & canvas reference
   const canvasContainerRef = useRef(null);
@@ -216,6 +248,12 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
+
+  useEffect(() => {
+    if (landingPage) {
+      document.title = landingPage.title;
+    }
+  }, [landingPage]);
 
   // Render QR code to canvas and compute QR version/modules metadata
   const renderQR = useCallback(() => {
@@ -593,6 +631,21 @@ function App() {
       ),
       children: (
         <Form layout="vertical">
+          <div className="setting-block contact-format-row">
+            <div className="setting-label-row">
+              <label>{t('contact_format_label')}</label>
+            </div>
+            <Segmented
+              block
+              size="small"
+              value={fields.contactFormat}
+              onChange={(val) => updateField('contactFormat', val)}
+              options={[
+                { value: 'mecard', label: t('contact_format_mecard') },
+                { value: 'vcard', label: t('contact_format_vcard') },
+              ]}
+            />
+          </div>
           <div className="form-grid-2">
             <Form.Item
               label={t('contact_first_name')}
@@ -639,8 +692,28 @@ function App() {
                 onChange={(e) => updateField('contactUrl', e.target.value)}
               />
             </Form.Item>
+            {fields.contactFormat === 'vcard' && (
+              <>
+                <Form.Item label={t('contact_title')}>
+                  <Input
+                    placeholder="Product Designer"
+                    value={fields.contactTitle}
+                    onChange={(e) => updateField('contactTitle', e.target.value)}
+                  />
+                </Form.Item>
+                <Form.Item label={t('contact_address')}>
+                  <Input
+                    placeholder="123 Main St, Taipei"
+                    value={fields.contactAddress}
+                    onChange={(e) => updateField('contactAddress', e.target.value)}
+                  />
+                </Form.Item>
+              </>
+            )}
           </div>
-          <p className="field-hint">{t('contact_hint')}</p>
+          <p className="field-hint">
+            {fields.contactFormat === 'vcard' ? t('contact_hint_vcard') : t('contact_hint')}
+          </p>
         </Form>
       ),
     },
@@ -736,7 +809,45 @@ function App() {
     },
   ];
 
-  const faqIndices = [1, 2, 3, 4, 5, 6];
+  const lpPrefix = landingPage?.i18nPrefix;
+  const heroTitle = lpPrefix ? t(`${lpPrefix}_h1`) : t('h1_title');
+  const heroSubtitle = lpPrefix ? t(`${lpPrefix}_desc`) : t('desc');
+  const heroAbout = lpPrefix ? t(`${lpPrefix}_about`) : t('about_desc');
+  const primaryIsSvg = landingPage?.primaryExport === 'svg';
+
+  const highlightItems = lpPrefix
+    ? [1, 2, 3].map((i) => ({
+        title: t(`${lpPrefix}_h${i}_title`),
+        desc: t(`${lpPrefix}_h${i}_desc`),
+      }))
+    : [1, 2, 3].map((i) => ({
+        title: t(`highlight_${i}_title`),
+        desc: t(`highlight_${i}_desc`),
+      }));
+
+  const tipItems = lpPrefix
+    ? Array.from({ length: landingPage.tipCount || 4 }, (_, idx) => ({
+        num: idx + 1,
+        title: t(`${lpPrefix}_tip${idx + 1}_title`),
+        desc: t(`${lpPrefix}_tip${idx + 1}_desc`),
+      }))
+    : [];
+
+  const faqCount = landingPage ? landingPage.faqCount || 6 : 6;
+  const faqHeading = lpPrefix ? t(`${lpPrefix}_faq_title`) : t('faq_title');
+  const faqItems = Array.from({ length: faqCount }, (_, idx) => {
+    const n = idx + 1;
+    return {
+      q: lpPrefix ? t(`${lpPrefix}_faq_q${n}`) : t(`faq_q${n}`),
+      a: lpPrefix ? t(`${lpPrefix}_faq_a${n}`) : t(`faq_a${n}`),
+    };
+  });
+
+  const displayedGuides = landingPage ? landingPage.relatedGuides : guides;
+  const displayedTools = landingPage ? landingPage.relatedTools : [];
+  const otherLandingPages = landingPage
+    ? landingPages.filter((p) => p.slug !== landingPage.slug)
+    : landingPages;
 
   return (
     <ConfigProvider
@@ -762,7 +873,11 @@ function App() {
               <span>QRCode Maker</span>
             </a>
             <div className="topbar-links">
-              <a href="/" className="active" aria-current="page">
+              <a
+                href="/"
+                className={landingPage ? '' : 'active'}
+                aria-current={landingPage ? undefined : 'page'}
+              >
                 {t('nav_generator')}
               </a>
               <a href="/tools/">{t('nav_tools')}</a>
@@ -774,9 +889,16 @@ function App() {
         </nav>
 
         <header className="hero">
-          <h1>{t('h1_title')}</h1>
-          <p className="hero-subtitle">{t('desc')}</p>
-          <p className="about-desc">{t('about_desc')}</p>
+          {landingPage && (
+            <nav className="hero-breadcrumb" aria-label="Breadcrumb">
+              <a href="/">QRCode Maker</a>
+              <span aria-hidden="true"> / </span>
+              <span>{t(`${lpPrefix}_nav`)}</span>
+            </nav>
+          )}
+          <h1>{heroTitle}</h1>
+          <p className="hero-subtitle">{heroSubtitle}</p>
+          <p className="about-desc">{heroAbout}</p>
         </header>
 
         <main className="workspace">
@@ -1110,31 +1232,63 @@ function App() {
                   </Form.Item>
                 </Form>
                 <div className="export-buttons">
-                  <Button
-                    type="primary"
-                    size="large"
-                    icon={<DownloadOutlined />}
-                    onClick={downloadPng}
-                    block
-                  >
-                    {t('download_png')}
-                  </Button>
-                  <div className="export-secondary">
-                    <Button
-                      icon={<DownloadOutlined />}
-                      onClick={downloadSvg}
-                      block
-                    >
-                      {t('download_svg')}
-                    </Button>
-                    <Button
-                      icon={<CopyOutlined />}
-                      onClick={copyPng}
-                      block
-                    >
-                      {t('copy_png')}
-                    </Button>
-                  </div>
+                  {primaryIsSvg ? (
+                    <>
+                      <Button
+                        type="primary"
+                        size="large"
+                        icon={<DownloadOutlined />}
+                        onClick={downloadSvg}
+                        block
+                      >
+                        {t('download_svg')}
+                      </Button>
+                      <div className="export-secondary">
+                        <Button
+                          icon={<DownloadOutlined />}
+                          onClick={downloadPng}
+                          block
+                        >
+                          {t('download_png')}
+                        </Button>
+                        <Button
+                          icon={<CopyOutlined />}
+                          onClick={copyPng}
+                          block
+                        >
+                          {t('copy_png')}
+                        </Button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <Button
+                        type="primary"
+                        size="large"
+                        icon={<DownloadOutlined />}
+                        onClick={downloadPng}
+                        block
+                      >
+                        {t('download_png')}
+                      </Button>
+                      <div className="export-secondary">
+                        <Button
+                          icon={<DownloadOutlined />}
+                          onClick={downloadSvg}
+                          block
+                        >
+                          {t('download_svg')}
+                        </Button>
+                        <Button
+                          icon={<CopyOutlined />}
+                          onClick={copyPng}
+                          block
+                        >
+                          {t('copy_png')}
+                        </Button>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -1143,33 +1297,79 @@ function App() {
 
         {/* Key Value Highlights */}
         <section className="highlights">
-          <div className="highlight-card">
-            <h3>{t('highlight_1_title')}</h3>
-            <p>{t('highlight_1_desc')}</p>
+          {highlightItems.map((item, idx) => (
+            <div className="highlight-card" key={idx}>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </div>
+          ))}
+        </section>
+
+        {/* Scenario Best Practices (Dedicated Landing Pages) */}
+        {tipItems.length > 0 && (
+          <section className="tips-section">
+            <div className="section-head">
+              <Title level={2}>{t(`${lpPrefix}_tips_title`)}</Title>
+            </div>
+            <div className="tips-grid">
+              {tipItems.map((tip) => (
+                <div className="tip-card" key={tip.num}>
+                  <span className="step-badge">{tip.num}</span>
+                  <div>
+                    <h3>{tip.title}</h3>
+                    <p>{tip.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Dedicated Generators */}
+        <section className="dedicated-section">
+          <div className="section-head">
+            <Title level={2}>{t('dedicated_generators_title')}</Title>
+            <a href="/tools/" className="section-link">
+              {t('dedicated_generators_view_tools')} →
+            </a>
           </div>
-          <div className="highlight-card">
-            <h3>{t('highlight_2_title')}</h3>
-            <p>{t('highlight_2_desc')}</p>
-          </div>
-          <div className="highlight-card">
-            <h3>{t('highlight_3_title')}</h3>
-            <p>{t('highlight_3_desc')}</p>
+          <div className="dedicated-grid">
+            {otherLandingPages.map((p) => (
+              <a key={p.slug} href={p.path} className="guide-card">
+                <h3>{t(`${p.i18nPrefix}_nav`)}</h3>
+                <p>{t(`${p.i18nPrefix}_card_desc`)}</p>
+              </a>
+            ))}
+            {landingPage && (
+              <a href="/" className="guide-card">
+                <h3>{t('lp_all_generators_link')}</h3>
+                <p>{t('desc')}</p>
+              </a>
+            )}
           </div>
         </section>
 
-        {/* Guides */}
+        {/* Guides & Calculators */}
         <section className="guides">
           <div className="section-head">
-            <Title level={2}>{t('guides_title')}</Title>
+            <Title level={2}>
+              {landingPage ? t('related_resources_title') : t('guides_title')}
+            </Title>
             <a href="/guides/" className="section-link">
               {t('guides_view_all')} →
             </a>
           </div>
           <div className="guide-grid">
-            {guides.map((g) => (
+            {displayedGuides.map((g) => (
               <a key={g.slug} href={`/guides/${g.slug}/`} className="guide-card">
                 <h3>{t(g.key)}</h3>
                 <p>{t(`${g.key}_desc`)}</p>
+              </a>
+            ))}
+            {displayedTools.map((tool) => (
+              <a key={tool.href} href={tool.href} className="guide-card">
+                <h3>{t(tool.key)}</h3>
+                <p>{t(`${tool.key}_desc`)}</p>
               </a>
             ))}
           </div>
@@ -1177,12 +1377,12 @@ function App() {
 
         {/* FAQ */}
         <section className="faq">
-          <Title level={2}>{t('faq_title')}</Title>
+          <Title level={2}>{faqHeading}</Title>
           <div className="faq-list">
-            {faqIndices.map((idx) => (
+            {faqItems.map((item, idx) => (
               <div className="faq-item" key={idx}>
-                <h3>{t(`faq_q${idx}`)}</h3>
-                <p>{t(`faq_a${idx}`)}</p>
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
               </div>
             ))}
           </div>
@@ -1191,6 +1391,9 @@ function App() {
         <footer className="site-footer">
           <p>{t('footer_privacy')}</p>
           <nav className="footer-nav" aria-label="Footer navigation">
+            <a href="/wifi-qr-code-generator/">{t('lp_wifi_nav')}</a> ·{' '}
+            <a href="/vcard-qr-code-generator/">{t('lp_vcard_nav')}</a> ·{' '}
+            <a href="/svg-qr-code-generator/">{t('lp_svg_nav')}</a> ·{' '}
             <a href="/tools/">{t('nav_tools')}</a> ·{' '}
             <a href="/guides/">{t('nav_guides')}</a> ·{' '}
             <a href="/about/">{t('nav_about')}</a> ·{' '}
