@@ -68,6 +68,7 @@ function buildTopbarHtml(isHome) {
 function buildWorkspaceShellHtml() {
   return [
     '<main class="workspace workspace-prerender" aria-hidden="true">',
+    '<div class="mobile-bar"></div>',
     '<div class="workspace-controls">',
     '<section class="panel prerender-panel prerender-panel-1">',
     `<div class="panel-header"><span class="step-badge">1</span><p class="prerender-title">${esc(t.section_content)}</p></div>`,

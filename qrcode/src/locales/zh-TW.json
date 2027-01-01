@@ -70,7 +70,7 @@
   "preview_title": "即時預覽",
   "sample_badge": "範例",
   "live_badge": "即時",
-  "sample_note": "目前顯示範例 QR Code，請先於左側輸入您的內容再下載。",
+  "sample_note": "目前顯示範例 QR Code，請先輸入您的內容再下載。",
   "health_good": "適合掃描",
   "health_warning": "可掃描，但有注意事項",
   "health_error": "掃描失敗風險高",

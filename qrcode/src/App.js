@@ -57,6 +57,29 @@ const LazySketchPicker = lazy(() =>
   import('react-color').then((mod) => ({ default: mod.SketchPicker }))
 );
 
+// Matches the single-column breakpoint in App.css
+const MOBILE_QUERY = '(max-width: 900px)';
+const THUMB_SIZE = 112; // 2x the 56px CSS size
+
+// Larger touch targets
+const MOBILE_THEME = {
+  token: { controlHeight: 44, controlHeightSM: 36, controlHeightLG: 48 },
+  components: {
+    Slider: { controlSize: 20, railSize: 6, handleSize: 18, handleSizeHover: 20 },
+  },
+};
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia(MOBILE_QUERY).matches);
+  useEffect(() => {
+    const mql = window.matchMedia(MOBILE_QUERY);
+    const onChange = (e) => setIsMobile(e.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return isMobile;
+}
+
 const DEFAULT_FG = {
   hex: '#000000',
   rgb: { r: 0, g: 0, b: 0, a: 1 },
@@ -226,6 +249,9 @@ function App({ initialPath } = {}) {
 
   // Rendered QR metadata & canvas reference
   const canvasContainerRef = useRef(null);
+  const previewRef = useRef(null);
+  const thumbRef = useRef(null);
+  const isMobile = useIsMobile();
   const [qrMeta, setQrMeta] = useState({ version: null, modules: null, error: null });
 
   const updateField = (key, value) => {
@@ -257,6 +283,14 @@ function App({ initialPath } = {}) {
     }
   }, [landingPage]);
 
+  // Mirror the rendered QR code into the sticky mobile preview bar
+  const drawThumb = useCallback((source) => {
+    const ctx = thumbRef.current?.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, THUMB_SIZE, THUMB_SIZE);
+    if (source) ctx.drawImage(source, 0, 0, THUMB_SIZE, THUMB_SIZE);
+  }, []);
+
   // Render QR code to canvas and compute QR version/modules metadata
   const renderQR = useCallback(() => {
     const container = canvasContainerRef.current;
@@ -276,6 +310,7 @@ function App({ initialPath } = {}) {
         error: err.message || 'Content is too long for a QR code.',
       });
       container.innerHTML = '';
+      drawThumb(null);
       return;
     }
 
@@ -299,6 +334,7 @@ function App({ initialPath } = {}) {
       canvas.setAttribute('aria-label', isSample ? 'Sample QR code preview' : 'Generated QR code');
       container.innerHTML = '';
       container.appendChild(canvas);
+      drawThumb(canvas);
 
       if (logo && logo.src) {
         const ctx = canvas.getContext('2d');
@@ -319,11 +355,13 @@ function App({ initialPath } = {}) {
             ctx.restore();
           }
           ctx.drawImage(img, x, y, w, h);
+          drawThumb(canvas);
         };
         img.src = logo.src;
       }
     });
   }, [
+    drawThumb,
     debouncedPayload,
     errorCorrectionLevel,
     margin,
@@ -336,9 +374,10 @@ function App({ initialPath } = {}) {
     isSample,
   ]);
 
+  // isMobile: the preview bar's canvas mounts when crossing the breakpoint
   useEffect(() => {
     renderQR();
-  }, [renderQR]);
+  }, [renderQR, isMobile]);
 
   const diagnostics = useMemo(
     () =>
@@ -868,7 +907,9 @@ function App({ initialPath } = {}) {
           colorBgContainer: '#1b2030',
           colorBgElevated: '#23293d',
           borderRadius: 8,
+          ...(isMobile && MOBILE_THEME.token),
         },
+        components: isMobile ? MOBILE_THEME.components : undefined,
       }}
     >
       <div className="App">
@@ -912,6 +953,32 @@ function App({ initialPath } = {}) {
         </header>
 
         <main className="workspace">
+          {isMobile && (
+            <div className="mobile-bar">
+              <button
+                type="button"
+                className="mobile-bar-preview"
+                onClick={() => previewRef.current?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                <canvas ref={thumbRef} width={THUMB_SIZE} height={THUMB_SIZE} aria-hidden="true" />
+                <span className="mobile-bar-text">
+                  <strong>{t('preview_title')}</strong>
+                  <span className={`mobile-bar-status status-${qrMeta.error ? 'error' : diagnostics.status}`}>
+                    {qrMeta.error || t(`health_${diagnostics.status}`)}
+                  </span>
+                </span>
+              </button>
+              <Button
+                type="primary"
+                icon={<DownloadOutlined />}
+                disabled={Boolean(qrMeta.error)}
+                onClick={primaryIsSvg ? downloadSvg : downloadPng}
+              >
+                {primaryIsSvg ? 'SVG' : 'PNG'}
+              </Button>
+            </div>
+          )}
+
           {/* Left column: Input, Style, Logo */}
           <div className="workspace-controls">
             <section className="panel">
@@ -922,6 +989,7 @@ function App({ initialPath } = {}) {
                 </Title>
               </div>
               <Tabs
+                className="content-tabs"
                 activeKey={mode}
                 onChange={(key) => {
                   setMode(key);
@@ -1136,7 +1204,7 @@ function App({ initialPath } = {}) {
           </div>
 
           {/* Right column: Sticky Live Preview, Scanability Diagnostics & Export */}
-          <aside className="workspace-preview">
+          <aside className="workspace-preview" ref={previewRef}>
             <div className="panel preview-panel">
               <div className="preview-header">
                 <Title level={3} className="panel-title">

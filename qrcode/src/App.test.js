@@ -16,6 +16,8 @@ jest.mock('qrcode', () => {
 });
 
 beforeAll(() => {
+  // jsdom has no canvas implementation
+  HTMLCanvasElement.prototype.getContext = () => null;
   window.matchMedia = (query) => ({
     matches: false,
     media: query,
@@ -103,4 +105,21 @@ test('renders dedicated SVG landing page with SVG as primary download action', (
   expect(screen.getByDisplayValue('print-qrcode')).toBeInTheDocument();
   const svgBtn = screen.getByRole('button', { name: /Download SVG/i });
   expect(svgBtn.className).toContain('ant-btn-primary');
+});
+
+test('shows the sticky preview bar with a download button on mobile only', () => {
+  const original = window.matchMedia;
+  const { container, unmount } = render(<App />);
+  expect(container.querySelector('.mobile-bar')).toBeNull();
+  unmount();
+
+  window.matchMedia = (query) => ({ ...original(query), matches: query === '(max-width: 900px)' });
+  try {
+    const mobile = render(<App />).container.querySelector('.mobile-bar');
+    expect(mobile).toHaveTextContent('Live Preview');
+    expect(mobile).toHaveTextContent('Ready to scan');
+    expect(mobile.querySelector('.ant-btn-primary')).toHaveTextContent('PNG');
+  } finally {
+    window.matchMedia = original;
+  }
 });

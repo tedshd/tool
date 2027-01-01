@@ -70,7 +70,7 @@
   "preview_title": "Live Preview",
   "sample_badge": "Sample",
   "live_badge": "Live",
-  "sample_note": "Showing a sample QR code. Enter your own content on the left before downloading.",
+  "sample_note": "Showing a sample QR code. Enter your own content before downloading.",
   "health_good": "Ready to scan",
   "health_warning": "Scannable, with cautions",
   "health_error": "High risk of scan failure",

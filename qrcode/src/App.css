@@ -849,14 +849,100 @@ body {
   margin-bottom: 10px;
 }
 
+/* Sticky live preview + download bar (single-column layout only) */
+.mobile-bar {
+  display: none;
+}
+
+.mobile-bar-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-bar-preview canvas {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.mobile-bar-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mobile-bar-status {
+  font-size: 12.5px;
+}
+
+.status-good {
+  color: #6ee7b7;
+}
+
+.status-warning {
+  color: #fcd34d;
+}
+
+.status-error {
+  color: #fca5a5;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
+  /* The preview bar takes over the sticky slot at the top */
+  .site-topbar {
+    position: static;
+  }
+
+  /* Flex, not grid: a sticky grid item cannot leave its own row */
   .workspace {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .workspace-controls {
+    gap: 16px;
+  }
+
+  .workspace-controls,
+  .workspace-controls > .panel,
+  .workspace-preview {
+    min-width: 0;
   }
 
   .workspace-preview {
     position: static;
+    scroll-margin-top: 88px;
+  }
+
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 74px;
+    padding: 8px 12px 8px 8px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   }
 
   .highlights,
@@ -869,7 +955,6 @@ body {
 @media (max-width: 640px) {
   .form-grid-2,
   .setting-grid-2,
-  .color-row,
   .tips-grid,
   .guide-grid,
   .faq-list {
@@ -893,5 +978,80 @@ body {
 
   .panel {
     padding: 16px;
+  }
+
+  .topbar-inner {
+    padding: 10px 16px;
+    gap: 8px 16px;
+  }
+
+  .topbar-links {
+    flex-wrap: nowrap;
+    gap: 18px;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .topbar-links a {
+    padding: 6px 0;
+  }
+
+  /* Show all six content types as a 3x2 grid instead of a scrolling strip */
+  .content-tabs.ant-tabs > .ant-tabs-nav::before,
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-operations,
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-ink-bar,
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-wrap::before,
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-wrap::after {
+    display: none !important;
+  }
+
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    transform: none !important;
+  }
+
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab {
+    justify-content: center;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 4px;
+    font-size: 13px;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+  }
+
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab .anticon {
+    margin-right: 2px;
+  }
+
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-active {
+    background: rgba(124, 58, 237, 0.28);
+    border-color: var(--accent);
+  }
+
+  .content-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: #fff;
+  }
+
+  /* Keep the background picker inside the screen */
+  .color-control:last-child .picker-popover {
+    left: auto;
+    right: 0;
+  }
+
+  .qr-stage {
+    padding: 12px;
+  }
+
+  /* 16px stops iOS Safari from zooming in when a field is focused */
+  .workspace input[class*='ant-'],
+  .workspace textarea {
+    font-size: 16px !important;
   }
 }
