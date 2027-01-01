@@ -110,3 +110,7 @@
 - [ ] 至少累積 8–12 篇高品質原創指南（含自製圖解與至少 1–2 個互動計算器），且發佈時間自然分散在數週內
 - [ ] 觀察 GSC 已開始出現穩定的自然搜尋曝光與點擊（建議至少間隔 2–4 週再重送審查）
 - [x] 綁定自有網域 `qrcode-make.tedshd.io` 至 Firebase Hosting，取代免費 `*.web.app` 子網域，並將 canonical / og:url / JSON-LD / sitemap / robots / llms.txt 改為新網域（2027-01-01）
+- [ ] 在 AdSense 後台「隱私權與訊息」→「歐洲法規」建立並**發布**同意訊息（最晚須在廣告開始顯示前完成；`/privacy/` 已載明 EEA／英國／瑞士使用者會先被詢問同意）
+  - 設定：網站 `tedshd.io`、隱私權政策網址 `https://qrcode-make.tedshd.io/privacy/`、採「同意／不同意／管理選項」三按鈕版本、適用地區含 EEA／英國／瑞士
+  - 測試：無痕視窗並關閉廣告封鎖器，開啟 `https://qrcode-make.tedshd.io/?fc=alwaysshow&fctype=gdpr`，確認視窗出現且三個按鈕可用
+  - 確認選擇後仍有可重新修改同意的入口（通常由 Google 自動加在頁面底部）；若沒有，再於頁尾補「Privacy settings」連結（呼叫 `googlefc.showRevocationMessage()`）
