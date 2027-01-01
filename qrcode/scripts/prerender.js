@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE_ORIGIN = 'https://qrcode-make.web.app';
+const SITE_ORIGIN = 'https://qrcode-make.tedshd.io';
 const root = path.join(__dirname, '..');
 const buildDir = path.join(root, 'build');
 const htmlPath = path.join(buildDir, 'index.html');

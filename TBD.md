@@ -1,4 +1,4 @@
-# QRCode Maker (`qrcode-make.web.app`) 內容與功能待辦清單
+# QRCode Maker (`qrcode-make.tedshd.io`) 內容與功能待辦清單
 
 > 目標：持續累積原創實用價值、擴大長尾搜尋覆蓋、提升頁面停留與互動度，為後續重新申請 Google AdSense 打好基礎。
 > 建議節奏：**每週發布 1–2 篇新指南或互動小工具**（避免同一天集中上架），並同步在 Google Search Console 追蹤索引狀態。
@@ -109,4 +109,4 @@
 - [ ] 確認 Google Search Console 中首頁、`/guides/`、所有指南頁與 `/about/`、`/privacy/`、`/terms/`、`/contact/` 皆已「已建立索引」
 - [ ] 至少累積 8–12 篇高品質原創指南（含自製圖解與至少 1–2 個互動計算器），且發佈時間自然分散在數週內
 - [ ] 觀察 GSC 已開始出現穩定的自然搜尋曝光與點擊（建議至少間隔 2–4 週再重送審查）
-- [ ] （建議評估）購買並綁定自有網域至 Firebase Hosting，取代免費 `*.web.app` 子網域以提升長期 SEO 與 AdSense 過審率
+- [x] 綁定自有網域 `qrcode-make.tedshd.io` 至 Firebase Hosting，取代免費 `*.web.app` 子網域，並將 canonical / og:url / JSON-LD / sitemap / robots / llms.txt 改為新網域（2027-01-01）

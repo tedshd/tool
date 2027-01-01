@@ -571,7 +571,7 @@
       '</div>',
       '<div class="qrw-field">',
       '  <label for="qrw-cap-text">Text or URL to analyze</label>',
-      '  <textarea id="qrw-cap-text" rows="3" placeholder="Paste your URL or text here...">https://qrcode-make.web.app/</textarea>',
+      '  <textarea id="qrw-cap-text" rows="3" placeholder="Paste your URL or text here...">https://qrcode-make.tedshd.io/</textarea>',
       '</div>',
       '<div class="qrw-results" aria-live="polite"></div>',
       '<div class="qrw-actions">',

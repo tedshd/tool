@@ -3,7 +3,7 @@
  * scanability diagnostics, and SVG export with optional embedded logo.
  */
 
-export const SAMPLE_QR_TEXT = 'https://qrcode-make.web.app/';
+export const SAMPLE_QR_TEXT = 'https://qrcode-make.tedshd.io/';
 
 export const EC_LEVELS = {
   L: { label: 'L (7%)', recoveryPct: 7, maxLogoWidthPct: 15 },

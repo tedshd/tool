@@ -12,7 +12,7 @@ describe('QRTools capacity and version estimator', () => {
 
   test('matches node-qrcode versions across sample payloads and EC levels', () => {
     const samples = [
-      'https://qrcode-make.web.app/',
+      'https://qrcode-make.tedshd.io/',
       '12345678901234567890',
       'HTTPS://EXAMPLE.COM/MENU',
       'https://example.com/long?utm_source=qr&utm_medium=poster&utm_campaign=launch_2026',

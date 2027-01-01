@@ -6,7 +6,7 @@ tool static page in firebase
 
 [https://tool-19eb9.web.app/tools/e-hentai.html](https://tool-19eb9.web.app/tools/e-hentai.html)
 
-[qrcode](https://qrcode-make.web.app)
+[qrcode](https://qrcode-make.tedshd.io)
 
 ## deploy
 
